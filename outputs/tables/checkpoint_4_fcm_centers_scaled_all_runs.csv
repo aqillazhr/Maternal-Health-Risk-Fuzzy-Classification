@@ -1,0 +1,361 @@
+scaler,seed,cluster_id_arbitrary,feature,center_scaled
+MinMaxScaler,11,0,Age,0.36625405376676246
+MinMaxScaler,11,0,Body Temperature(F) ,0.4110365749076881
+MinMaxScaler,11,0,Heart rate(bpm),0.3942172100832984
+MinMaxScaler,11,0,Systolic Blood Pressure(mm Hg),0.4796198257933142
+MinMaxScaler,11,0,Diastolic Blood Pressure(mm Hg),0.4474349894477284
+MinMaxScaler,11,0,BMI(kg/m 2),0.47512938692888385
+MinMaxScaler,11,0,Blood Glucose(HbA1c),0.3942992996633027
+MinMaxScaler,11,0,Blood Glucose(Fasting hour-mg/dl),0.42595436935440917
+MinMaxScaler,11,1,Age,0.3662541412523658
+MinMaxScaler,11,1,Body Temperature(F) ,0.41103658483215527
+MinMaxScaler,11,1,Heart rate(bpm),0.3942173035954115
+MinMaxScaler,11,1,Systolic Blood Pressure(mm Hg),0.4796199135118238
+MinMaxScaler,11,1,Diastolic Blood Pressure(mm Hg),0.44743503776279137
+MinMaxScaler,11,1,BMI(kg/m 2),0.47512945491763015
+MinMaxScaler,11,1,Blood Glucose(HbA1c),0.39429948188320235
+MinMaxScaler,11,1,Blood Glucose(Fasting hour-mg/dl),0.42595441920830995
+MinMaxScaler,11,2,Age,0.3662545663444915
+MinMaxScaler,11,2,Body Temperature(F) ,0.4110366330552546
+MinMaxScaler,11,2,Heart rate(bpm),0.39421775795995906
+MinMaxScaler,11,2,Systolic Blood Pressure(mm Hg),0.47962033970367524
+MinMaxScaler,11,2,Diastolic Blood Pressure(mm Hg),0.44743527252098353
+MinMaxScaler,11,2,BMI(kg/m 2),0.4751297852665057
+MinMaxScaler,11,2,Blood Glucose(HbA1c),0.39430036728049095
+MinMaxScaler,11,2,Blood Glucose(Fasting hour-mg/dl),0.42595466146177097
+MinMaxScaler,21,0,Age,0.3662542797214522
+MinMaxScaler,21,0,Body Temperature(F) ,0.41103660054028485
+MinMaxScaler,21,0,Heart rate(bpm),0.3942174515946796
+MinMaxScaler,21,0,Systolic Blood Pressure(mm Hg),0.47962005232347793
+MinMaxScaler,21,0,Diastolic Blood Pressure(mm Hg),0.4474351142304927
+MinMaxScaler,21,0,BMI(kg/m 2),0.4751295625231922
+MinMaxScaler,21,0,Blood Glucose(HbA1c),0.3942997702843457
+MinMaxScaler,21,0,Blood Glucose(Fasting hour-mg/dl),0.42595449812542513
+MinMaxScaler,21,1,Age,0.3662539371840688
+MinMaxScaler,21,1,Body Temperature(F) ,0.41103656168240765
+MinMaxScaler,21,1,Heart rate(bpm),0.39421708547410894
+MinMaxScaler,21,1,Systolic Blood Pressure(mm Hg),0.4796197089140975
+MinMaxScaler,21,1,Diastolic Blood Pressure(mm Hg),0.4474349250653551
+MinMaxScaler,21,1,BMI(kg/m 2),0.47512929632965345
+MinMaxScaler,21,1,Blood Glucose(HbA1c),0.3942990568443572
+MinMaxScaler,21,1,Blood Glucose(Fasting hour-mg/dl),0.42595430291425
+MinMaxScaler,21,2,Age,0.36625454445811567
+MinMaxScaler,21,2,Body Temperature(F) ,0.41103663057240303
+MinMaxScaler,21,2,Heart rate(bpm),0.3942177345698958
+MinMaxScaler,21,2,Systolic Blood Pressure(mm Hg),0.4796203177713218
+MinMaxScaler,21,2,Diastolic Blood Pressure(mm Hg),0.4474352604356671
+MinMaxScaler,21,2,BMI(kg/m 2),0.47512976826017805
+MinMaxScaler,21,2,Blood Glucose(HbA1c),0.394300321698431
+MinMaxScaler,21,2,Blood Glucose(Fasting hour-mg/dl),0.42595464898483365
+MinMaxScaler,42,0,Age,0.36625458890053564
+MinMaxScaler,42,0,Body Temperature(F) ,0.4110366356140558
+MinMaxScaler,42,0,Heart rate(bpm),0.3942177820686241
+MinMaxScaler,42,0,Systolic Blood Pressure(mm Hg),0.47962036231638344
+MinMaxScaler,42,0,Diastolic Blood Pressure(mm Hg),0.4474352849773736
+MinMaxScaler,42,0,BMI(kg/m 2),0.47512980279489014
+MinMaxScaler,42,0,Blood Glucose(HbA1c),0.39430041426087614
+MinMaxScaler,42,0,Blood Glucose(Fasting hour-mg/dl),0.4259546743168377
+MinMaxScaler,42,1,Age,0.3662541476871519
+MinMaxScaler,42,1,Body Temperature(F) ,0.4110365855621314
+MinMaxScaler,42,1,Heart rate(bpm),0.39421731047195857
+MinMaxScaler,42,1,Systolic Blood Pressure(mm Hg),0.4796199199592787
+MinMaxScaler,42,1,Diastolic Blood Pressure(mm Hg),0.44743504131585515
+MinMaxScaler,42,1,BMI(kg/m 2),0.4751294599175982
+MinMaxScaler,42,1,Blood Glucose(HbA1c),0.3942994952844705
+MinMaxScaler,42,1,Blood Glucose(Fasting hour-mg/dl),0.42595442287692104
+MinMaxScaler,42,2,Age,0.3662540247759471
+MinMaxScaler,42,2,Body Temperature(F) ,0.41103657161890733
+MinMaxScaler,42,2,Heart rate(bpm),0.3942171790980964
+MinMaxScaler,42,2,Systolic Blood Pressure(mm Hg),0.4796197967332141
+MinMaxScaler,42,2,Diastolic Blood Pressure(mm Hg),0.44743497343828437
+MinMaxScaler,42,2,BMI(kg/m 2),0.47512936440053627
+MinMaxScaler,42,2,Blood Glucose(HbA1c),0.3942992392817493
+MinMaxScaler,42,2,Blood Glucose(Fasting hour-mg/dl),0.4259543528307447
+MinMaxScaler,73,0,Age,0.3662539864006047
+MinMaxScaler,73,0,Body Temperature(F) ,0.4110365672655645
+MinMaxScaler,73,0,Heart rate(bpm),0.3942171380799641
+MinMaxScaler,73,0,Systolic Blood Pressure(mm Hg),0.47961975825772923
+MinMaxScaler,73,0,Diastolic Blood Pressure(mm Hg),0.44743495224529306
+MinMaxScaler,73,0,BMI(kg/m 2),0.4751293345777081
+MinMaxScaler,73,0,Blood Glucose(HbA1c),0.3942991593520784
+MinMaxScaler,73,0,Blood Glucose(Fasting hour-mg/dl),0.4259543309617099
+MinMaxScaler,73,1,Age,0.3662542463047658
+MinMaxScaler,73,1,Body Temperature(F) ,0.41103659674945786
+MinMaxScaler,73,1,Heart rate(bpm),0.3942174158809425
+MinMaxScaler,73,1,Systolic Blood Pressure(mm Hg),0.4796200188334742
+MinMaxScaler,73,1,Diastolic Blood Pressure(mm Hg),0.44743509577787993
+MinMaxScaler,73,1,BMI(kg/m 2),0.47512953655603124
+MinMaxScaler,73,1,Blood Glucose(HbA1c),0.39429970068930476
+MinMaxScaler,73,1,Blood Glucose(Fasting hour-mg/dl),0.4259544790769316
+MinMaxScaler,73,2,Age,0.36625452865824853
+MinMaxScaler,73,2,Body Temperature(F) ,0.4110366287800755
+MinMaxScaler,73,2,Heart rate(bpm),0.3942177176777612
+MinMaxScaler,73,2,Systolic Blood Pressure(mm Hg),0.479620301917603
+MinMaxScaler,73,2,Diastolic Blood Pressure(mm Hg),0.44743525170832854
+MinMaxScaler,73,2,BMI(kg/m 2),0.4751297559792781
+MinMaxScaler,73,2,Blood Glucose(HbA1c),0.3943002887856001
+MinMaxScaler,73,2,Blood Glucose(Fasting hour-mg/dl),0.4259546399858489
+MinMaxScaler,101,0,Age,0.36625415472786954
+MinMaxScaler,101,0,Body Temperature(F) ,0.41103658636083906
+MinMaxScaler,101,0,Heart rate(bpm),0.39421731799567844
+MinMaxScaler,101,0,Systolic Blood Pressure(mm Hg),0.4796199270123207
+MinMaxScaler,101,0,Diastolic Blood Pressure(mm Hg),0.447435045203286
+MinMaxScaler,101,0,BMI(kg/m 2),0.47512946538826306
+MinMaxScaler,101,0,Blood Glucose(HbA1c),0.3942995099463749
+MinMaxScaler,101,0,Blood Glucose(Fasting hour-mg/dl),0.4259544268915201
+MinMaxScaler,101,1,Age,0.3662545906655868
+MinMaxScaler,101,1,Body Temperature(F) ,0.4110366358142921
+MinMaxScaler,101,1,Heart rate(bpm),0.3942177839526193
+MinMaxScaler,101,1,Systolic Blood Pressure(mm Hg),0.47962036407781294
+MinMaxScaler,101,1,Diastolic Blood Pressure(mm Hg),0.447435285950978
+MinMaxScaler,101,1,BMI(kg/m 2),0.4751298041652355
+MinMaxScaler,101,1,Blood Glucose(HbA1c),0.39430041793375675
+MinMaxScaler,101,1,Blood Glucose(Fasting hour-mg/dl),0.42595467532584036
+MinMaxScaler,101,2,Age,0.3662540159701805
+MinMaxScaler,101,2,Body Temperature(F) ,0.4110365706199633
+MinMaxScaler,101,2,Heart rate(bpm),0.39421716969038273
+MinMaxScaler,101,2,Systolic Blood Pressure(mm Hg),0.4796197879187525
+MinMaxScaler,101,2,Diastolic Blood Pressure(mm Hg),0.4474349685772506
+MinMaxScaler,101,2,BMI(kg/m 2),0.47512935755952673
+MinMaxScaler,101,2,Blood Glucose(HbA1c),0.3942992209469788
+MinMaxScaler,101,2,Blood Glucose(Fasting hour-mg/dl),0.42595434780714575
+StandardScaler,11,0,Age,-4.9248652112865e-07
+StandardScaler,11,0,Body Temperature(F) ,-7.513995647150729e-08
+StandardScaler,11,0,Heart rate(bpm),-3.5925809254809264e-07
+StandardScaler,11,0,Systolic Blood Pressure(mm Hg),-1.6250586211859522e-07
+StandardScaler,11,0,Diastolic Blood Pressure(mm Hg),-4.933465916407755e-07
+StandardScaler,11,0,BMI(kg/m 2),-5.671029932897059e-07
+StandardScaler,11,0,Blood Glucose(HbA1c),-3.8024437827066993e-07
+StandardScaler,11,0,Blood Glucose(Fasting hour-mg/dl),-2.42339858441933e-07
+StandardScaler,11,1,Age,-1.8163273012193844e-06
+StandardScaler,11,1,Body Temperature(F) ,-2.7712108909747636e-07
+StandardScaler,11,1,Heart rate(bpm),-1.3249691509539034e-06
+StandardScaler,11,1,Systolic Blood Pressure(mm Hg),-5.993343766402024e-07
+StandardScaler,11,1,Diastolic Blood Pressure(mm Hg),-1.8194969011954937e-06
+StandardScaler,11,1,BMI(kg/m 2),-2.0915392448142103e-06
+StandardScaler,11,1,Blood Glucose(HbA1c),-1.4023674622069672e-06
+StandardScaler,11,1,Blood Glucose(Fasting hour-mg/dl),-8.937551989818269e-07
+StandardScaler,11,2,Age,2.308815455615003e-06
+StandardScaler,11,2,Body Temperature(F) ,3.522612766047707e-07
+StandardScaler,11,2,Heart rate(bpm),1.6842279545243264e-06
+StandardScaler,11,2,Systolic Blood Pressure(mm Hg),7.618411035205253e-07
+StandardScaler,11,2,Diastolic Blood Pressure(mm Hg),2.312845689917316e-06
+StandardScaler,11,2,BMI(kg/m 2),2.6586438487908294e-06
+StandardScaler,11,2,Blood Glucose(HbA1c),1.7826137368528855e-06
+StandardScaler,11,2,Blood Glucose(Fasting hour-mg/dl),1.1360965382355198e-06
+StandardScaler,21,0,Age,1.7243643898964603e-06
+StandardScaler,21,0,Body Temperature(F) ,2.63090119675034e-07
+StandardScaler,21,0,Heart rate(bpm),1.2578840550019729e-06
+StandardScaler,21,0,Systolic Blood Pressure(mm Hg),5.689895311915783e-07
+StandardScaler,21,0,Diastolic Blood Pressure(mm Hg),1.727373983129694e-06
+StandardScaler,21,0,BMI(kg/m 2),1.985641018377354e-06
+StandardScaler,21,0,Blood Glucose(HbA1c),1.3313643747912336e-06
+StandardScaler,21,0,Blood Glucose(Fasting hour-mg/dl),8.485042021479894e-07
+StandardScaler,21,1,Age,-2.314593162620616e-06
+StandardScaler,21,1,Body Temperature(F) ,-3.531424770969576e-07
+StandardScaler,21,1,Heart rate(bpm),-1.6884423831794468e-06
+StandardScaler,21,1,Systolic Blood Pressure(mm Hg),-7.637474734359265e-07
+StandardScaler,21,1,Diastolic Blood Pressure(mm Hg),-2.3186317509977602e-06
+StandardScaler,21,1,BMI(kg/m 2),-2.665306965860982e-06
+StandardScaler,21,1,Blood Glucose(HbA1c),-1.7870728575264629e-06
+StandardScaler,21,1,Blood Glucose(Fasting hour-mg/dl),-1.1389330648163093e-06
+StandardScaler,21,2,Age,5.902303705330425e-07
+StandardScaler,21,2,Body Temperature(F) ,9.005258429514036e-08
+StandardScaler,21,2,Heart rate(bpm),4.3055902370521995e-07
+StandardScaler,21,2,Systolic Blood Pressure(mm Hg),1.9475878805574996e-07
+StandardScaler,21,2,Diastolic Blood Pressure(mm Hg),5.91259917073828e-07
+StandardScaler,21,2,BMI(kg/m 2),6.796675231652367e-07
+StandardScaler,21,2,Blood Glucose(HbA1c),4.5571033784911554e-07
+StandardScaler,21,2,Blood Glucose(Fasting hour-mg/dl),2.904303111782378e-07
+StandardScaler,42,0,Age,2.3539285308663495e-06
+StandardScaler,42,0,Body Temperature(F) ,3.59144300954744e-07
+StandardScaler,42,0,Heart rate(bpm),1.7171369499327683e-06
+StandardScaler,42,0,Systolic Blood Pressure(mm Hg),7.767270797166301e-07
+StandardScaler,42,0,Diastolic Blood Pressure(mm Hg),2.3580375777735185e-06
+StandardScaler,42,0,BMI(kg/m 2),2.710591877964911e-06
+StandardScaler,42,0,Blood Glucose(HbA1c),1.817445159333868e-06
+StandardScaler,42,0,Blood Glucose(Fasting hour-mg/dl),1.1582955904960073e-06
+StandardScaler,42,1,Age,-1.543927560288452e-06
+StandardScaler,42,1,Body Temperature(F) ,-2.3556050795399692e-07
+StandardScaler,42,1,Heart rate(bpm),-1.1262598931660708e-06
+StandardScaler,42,1,Systolic Blood Pressure(mm Hg),-5.094504736880928e-07
+StandardScaler,42,1,Diastolic Blood Pressure(mm Hg),-1.5466219997699225e-06
+StandardScaler,42,1,BMI(kg/m 2),-1.7778636406682793e-06
+StandardScaler,42,1,Blood Glucose(HbA1c),-1.1920506432601147e-06
+StandardScaler,42,1,Blood Glucose(Fasting hour-mg/dl),-7.597171453133788e-07
+StandardScaler,42,2,Age,-8.099993909206181e-07
+StandardScaler,42,2,Body Temperature(F) ,-1.2358356831105355e-07
+StandardScaler,42,2,Heart rate(bpm),-5.908763691054094e-07
+StandardScaler,42,2,Systolic Blood Pressure(mm Hg),-2.672757696965183e-07
+StandardScaler,42,2,Diastolic Blood Pressure(mm Hg),-8.114134530365945e-07
+StandardScaler,42,2,BMI(kg/m 2),-9.327266794947177e-07
+StandardScaler,42,2,Blood Glucose(HbA1c),-6.253926820110787e-07
+StandardScaler,42,2,Blood Glucose(Fasting hour-mg/dl),-3.9857701315186107e-07
+StandardScaler,73,0,Age,-4.661565609504029e-07
+StandardScaler,73,0,Body Temperature(F) ,-7.112274699070073e-08
+StandardScaler,73,0,Heart rate(bpm),-3.4005101759505903e-07
+StandardScaler,73,0,Systolic Blood Pressure(mm Hg),-1.5381774023851393e-07
+StandardScaler,73,0,Diastolic Blood Pressure(mm Hg),-4.669707163280883e-07
+StandardScaler,73,0,BMI(kg/m 2),-5.367831650337409e-07
+StandardScaler,73,0,Blood Glucose(HbA1c),-3.599153244080922e-07
+StandardScaler,73,0,Blood Glucose(Fasting hour-mg/dl),-2.293839405348188e-07
+StandardScaler,73,1,Age,-1.8826455521408432e-06
+StandardScaler,73,1,Body Temperature(F) ,-2.872394046193004e-07
+StandardScaler,73,1,Heart rate(bpm),-1.3733467825172472e-06
+StandardScaler,73,1,Systolic Blood Pressure(mm Hg),-6.212174362983844e-07
+StandardScaler,73,1,Diastolic Blood Pressure(mm Hg),-1.8859308512394804e-06
+StandardScaler,73,1,BMI(kg/m 2),-2.1679062758295617e-06
+StandardScaler,73,1,Blood Glucose(HbA1c),-1.4535710750374007e-06
+StandardScaler,73,1,Blood Glucose(Fasting hour-mg/dl),-9.263881463088004e-07
+StandardScaler,73,2,Age,2.3488038211644706e-06
+StandardScaler,73,2,Body Temperature(F) ,3.5836239156345365e-07
+StandardScaler,73,2,Heart rate(bpm),1.7133985436835296e-06
+StandardScaler,73,2,Systolic Blood Pressure(mm Hg),7.750360809370597e-07
+StandardScaler,73,2,Diastolic Blood Pressure(mm Hg),2.3529038649482076e-06
+StandardScaler,73,2,BMI(kg/m 2),2.7046911252474997e-06
+StandardScaler,73,2,Blood Glucose(HbA1c),1.8134883827468788e-06
+StandardScaler,73,2,Blood Glucose(Fasting hour-mg/dl),1.1557736354414397e-06
+StandardScaler,101,0,Age,1.0132148946328065e-07
+StandardScaler,101,0,Body Temperature(F) ,1.5458647541940196e-08
+StandardScaler,101,0,Heart rate(bpm),7.391119724408519e-08
+StandardScaler,101,0,Systolic Blood Pressure(mm Hg),3.34332739449365e-08
+StandardScaler,101,0,Diastolic Blood Pressure(mm Hg),1.0149770109976265e-07
+StandardScaler,101,0,BMI(kg/m 2),1.1667942882390127e-07
+StandardScaler,101,0,Blood Glucose(HbA1c),7.82286918648726e-08
+StandardScaler,101,0,Blood Glucose(Fasting hour-mg/dl),4.9853705899211546e-08
+StandardScaler,101,1,Age,2.0121754477862443e-06
+StandardScaler,101,1,Body Temperature(F) ,3.0700217045248417e-07
+StandardScaler,101,1,Heart rate(bpm),1.4678357475584155e-06
+StandardScaler,101,1,Systolic Blood Pressure(mm Hg),6.639586652715296e-07
+StandardScaler,101,1,Diastolic Blood Pressure(mm Hg),2.0156876459738075e-06
+StandardScaler,101,1,BMI(kg/m 2),2.317059100942242e-06
+StandardScaler,101,1,Blood Glucose(HbA1c),1.5535806777682008e-06
+StandardScaler,101,1,Blood Glucose(Fasting hour-mg/dl),9.901281337792643e-07
+StandardScaler,101,2,Age,-2.1134953677019315e-06
+StandardScaler,101,2,Body Temperature(F) ,-3.2246059444739605e-07
+StandardScaler,101,2,Heart rate(bpm),-1.5417462615251676e-06
+StandardScaler,101,2,Systolic Blood Pressure(mm Hg),-6.973911082058057e-07
+StandardScaler,101,2,Diastolic Blood Pressure(mm Hg),-2.1171832356245768e-06
+StandardScaler,101,2,BMI(kg/m 2),-2.4337369818876595e-06
+StandardScaler,101,2,Blood Glucose(HbA1c),-1.6318075473248788e-06
+StandardScaler,101,2,Blood Glucose(Fasting hour-mg/dl),-1.0399804167059963e-06
+RobustScaler,11,0,Age,0.4038677787169121
+RobustScaler,11,0,Body Temperature(F) ,-11.729349165831037
+RobustScaler,11,0,Heart rate(bpm),1.0888977206487753
+RobustScaler,11,0,Systolic Blood Pressure(mm Hg),-0.027519995664784087
+RobustScaler,11,0,Diastolic Blood Pressure(mm Hg),0.23826276452275535
+RobustScaler,11,0,BMI(kg/m 2),-0.11828453119622609
+RobustScaler,11,0,Blood Glucose(HbA1c),0.0019314125838284075
+RobustScaler,11,0,Blood Glucose(Fasting hour-mg/dl),-0.11423704430084226
+RobustScaler,11,1,Age,0.06444506441748633
+RobustScaler,11,1,Body Temperature(F) ,0.27487272092670756
+RobustScaler,11,1,Heart rate(bpm),0.05170029839288278
+RobustScaler,11,1,Systolic Blood Pressure(mm Hg),0.10414189976174901
+RobustScaler,11,1,Diastolic Blood Pressure(mm Hg),-0.037108526504926014
+RobustScaler,11,1,BMI(kg/m 2),0.031114169600790734
+RobustScaler,11,1,Blood Glucose(HbA1c),-0.04770582160281258
+RobustScaler,11,1,Blood Glucose(Fasting hour-mg/dl),-0.1899297159364744
+RobustScaler,11,2,Age,0.6457115140674894
+RobustScaler,11,2,Body Temperature(F) ,16.832329981810624
+RobustScaler,11,2,Heart rate(bpm),0.732629674174189
+RobustScaler,11,2,Systolic Blood Pressure(mm Hg),-0.12885489842643885
+RobustScaler,11,2,Diastolic Blood Pressure(mm Hg),0.41224593445992014
+RobustScaler,11,2,BMI(kg/m 2),0.0917602054846902
+RobustScaler,11,2,Blood Glucose(HbA1c),0.1139131633736174
+RobustScaler,11,2,Blood Glucose(Fasting hour-mg/dl),-0.06770036076602277
+RobustScaler,21,0,Age,0.6457115310577913
+RobustScaler,21,0,Body Temperature(F) ,16.832330515790343
+RobustScaler,21,0,Heart rate(bpm),0.732629671581971
+RobustScaler,21,0,Systolic Blood Pressure(mm Hg),-0.12885490892381218
+RobustScaler,21,0,Diastolic Blood Pressure(mm Hg),0.412245951896897
+RobustScaler,21,0,BMI(kg/m 2),0.09176019818816067
+RobustScaler,21,0,Blood Glucose(HbA1c),0.1139131398324752
+RobustScaler,21,0,Blood Glucose(Fasting hour-mg/dl),-0.0677003623231345
+RobustScaler,21,1,Age,0.4038677756057932
+RobustScaler,21,1,Body Temperature(F) ,-11.729349238693533
+RobustScaler,21,1,Heart rate(bpm),1.0888977112114229
+RobustScaler,21,1,Systolic Blood Pressure(mm Hg),-0.027519995385796796
+RobustScaler,21,1,Diastolic Blood Pressure(mm Hg),0.23826276257545442
+RobustScaler,21,1,BMI(kg/m 2),-0.11828453485017289
+RobustScaler,21,1,Blood Glucose(HbA1c),0.0019314138061977551
+RobustScaler,21,1,Blood Glucose(Fasting hour-mg/dl),-0.11423704604172864
+RobustScaler,21,2,Age,0.0644450666628389
+RobustScaler,21,2,Body Temperature(F) ,0.27487274297628966
+RobustScaler,21,2,Heart rate(bpm),0.05170030509653667
+RobustScaler,21,2,Systolic Blood Pressure(mm Hg),0.10414189974201743
+RobustScaler,21,2,Diastolic Blood Pressure(mm Hg),-0.03710852497337489
+RobustScaler,21,2,BMI(kg/m 2),0.03111417178677163
+RobustScaler,21,2,Blood Glucose(HbA1c),-0.04770581960992793
+RobustScaler,21,2,Blood Glucose(Fasting hour-mg/dl),-0.1899297150998955
+RobustScaler,42,0,Age,0.06444506765900244
+RobustScaler,42,0,Body Temperature(F) ,0.2748727778265177
+RobustScaler,42,0,Heart rate(bpm),0.05170030753684645
+RobustScaler,42,0,Systolic Blood Pressure(mm Hg),0.10414189994126165
+RobustScaler,42,0,Diastolic Blood Pressure(mm Hg),-0.037108524659727554
+RobustScaler,42,0,BMI(kg/m 2),0.03111417338624298
+RobustScaler,42,0,Blood Glucose(HbA1c),-0.04770581751557549
+RobustScaler,42,0,Blood Glucose(Fasting hour-mg/dl),-0.18992971499761105
+RobustScaler,42,1,Age,0.4038677793308283
+RobustScaler,42,1,Body Temperature(F) ,-11.729349092402874
+RobustScaler,42,1,Heart rate(bpm),1.0888977235974968
+RobustScaler,42,1,Systolic Blood Pressure(mm Hg),-0.02751999609446154
+RobustScaler,42,1,Diastolic Blood Pressure(mm Hg),0.23826276401566432
+RobustScaler,42,1,BMI(kg/m 2),-0.11828452780381271
+RobustScaler,42,1,Blood Glucose(HbA1c),0.0019314124464580855
+RobustScaler,42,1,Blood Glucose(Fasting hour-mg/dl),-0.1142370439042032
+RobustScaler,42,2,Age,0.6457115497947691
+RobustScaler,42,2,Body Temperature(F) ,16.8323311086375
+RobustScaler,42,2,Heart rate(bpm),0.7326296679660171
+RobustScaler,42,2,Systolic Blood Pressure(mm Hg),-0.1288549205930306
+RobustScaler,42,2,Diastolic Blood Pressure(mm Hg),0.4122459712536081
+RobustScaler,42,2,BMI(kg/m 2),0.09176018950141734
+RobustScaler,42,2,Blood Glucose(HbA1c),0.11391311379856837
+RobustScaler,42,2,Blood Glucose(Fasting hour-mg/dl),-0.06770036393890269
+RobustScaler,73,0,Age,0.40386780731532906
+RobustScaler,73,0,Body Temperature(F) ,-11.729348179518029
+RobustScaler,73,0,Heart rate(bpm),1.0888978132238736
+RobustScaler,73,0,Systolic Blood Pressure(mm Hg),-0.027520000237494784
+RobustScaler,73,0,Diastolic Blood Pressure(mm Hg),0.2382627776449116
+RobustScaler,73,0,BMI(kg/m 2),-0.11828448328809014
+RobustScaler,73,0,Blood Glucose(HbA1c),0.0019314019040407766
+RobustScaler,73,0,Blood Glucose(Fasting hour-mg/dl),-0.11423702801335357
+RobustScaler,73,1,Age,0.064445063528634
+RobustScaler,73,1,Body Temperature(F) ,0.2748728465734122
+RobustScaler,73,1,Heart rate(bpm),0.05170029287770867
+RobustScaler,73,1,Systolic Blood Pressure(mm Hg),0.10414190088452954
+RobustScaler,73,1,Diastolic Blood Pressure(mm Hg),-0.0371085290722562
+RobustScaler,73,1,BMI(kg/m 2),0.031114172110656316
+RobustScaler,73,1,Blood Glucose(HbA1c),-0.04770581590448678
+RobustScaler,73,1,Blood Glucose(Fasting hour-mg/dl),-0.1899297177089108
+RobustScaler,73,2,Age,0.6457115673743513
+RobustScaler,73,2,Body Temperature(F) ,16.832331678457493
+RobustScaler,73,2,Heart rate(bpm),0.7326296619819243
+RobustScaler,73,2,Systolic Blood Pressure(mm Hg),-0.12885493185856892
+RobustScaler,73,2,Diastolic Blood Pressure(mm Hg),0.4122459898497237
+RobustScaler,73,2,BMI(kg/m 2),0.09176017916067862
+RobustScaler,73,2,Blood Glucose(HbA1c),0.11391308912423898
+RobustScaler,73,2,Blood Glucose(Fasting hour-mg/dl),-0.06770036510777182
+RobustScaler,101,0,Age,0.40386779356671093
+RobustScaler,101,0,Body Temperature(F) ,-11.729348624554326
+RobustScaler,101,0,Heart rate(bpm),1.0888977692545951
+RobustScaler,101,0,Systolic Blood Pressure(mm Hg),-0.027519998223989636
+RobustScaler,101,0,Diastolic Blood Pressure(mm Hg),0.23826277089673456
+RobustScaler,101,0,BMI(kg/m 2),-0.1182845050019353
+RobustScaler,101,0,Blood Glucose(HbA1c),0.001931407089550349
+RobustScaler,101,0,Blood Glucose(Fasting hour-mg/dl),-0.11423703581732429
+RobustScaler,101,1,Age,0.645711561026579
+RobustScaler,101,1,Body Temperature(F) ,16.832331470679936
+RobustScaler,101,1,Heart rate(bpm),0.7326296645282896
+RobustScaler,101,1,Systolic Blood Pressure(mm Hg),-0.1288549277435355
+RobustScaler,101,1,Diastolic Blood Pressure(mm Hg),0.4122459830701598
+RobustScaler,101,1,BMI(kg/m 2),0.09176018322052533
+RobustScaler,101,1,Blood Glucose(HbA1c),0.11391309807081829
+RobustScaler,101,1,Blood Glucose(Fasting hour-mg/dl),-0.06770036473735107
+RobustScaler,101,2,Age,0.06444506577367175
+RobustScaler,101,2,Body Temperature(F) ,0.2748728163860304
+RobustScaler,101,2,Heart rate(bpm),0.051700300692712635
+RobustScaler,101,2,Systolic Blood Pressure(mm Hg),0.10414190043139444
+RobustScaler,101,2,Diastolic Blood Pressure(mm Hg),-0.03710852677862926
+RobustScaler,101,2,BMI(kg/m 2),0.03111417298432977
+RobustScaler,101,2,Blood Glucose(HbA1c),-0.04770581643357578
+RobustScaler,101,2,Blood Glucose(Fasting hour-mg/dl),-0.1899297163122051

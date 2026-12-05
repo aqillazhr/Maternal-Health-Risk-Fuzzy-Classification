@@ -1,0 +1,9 @@
+﻿peringkat_abs_rho,feature,spearman_rho,absolute_spearman_rho,arah,nama_fitur
+1,Diastolic Blood Pressure(mm Hg),0.27999089566297164,0.27999089566297164,positif,Tekanan diastolik (mmHg)
+2,Blood Glucose(Fasting hour-mg/dl),0.2603312937650962,0.2603312937650962,positif,Glukosa puasa (unit belum jelas)
+3,Heart rate(bpm),0.1854643196050435,0.1854643196050435,positif,Detak jantung (bpm)
+4,Body Temperature(F) ,0.16688212985397502,0.16688212985397502,positif,Suhu tubuh (°F)
+5,Age,0.1656130962778204,0.1656130962778204,positif,Usia (tahun)
+6,Blood Glucose(HbA1c),0.14882502642381465,0.14882502642381465,positif,HbA1c (unit belum jelas)
+7,BMI(kg/m 2),0.10978630192132918,0.10978630192132918,positif,BMI (kg/m²)
+8,Systolic Blood Pressure(mm Hg),0.033286204671111756,0.033286204671111756,positif,Tekanan sistolik (mmHg)

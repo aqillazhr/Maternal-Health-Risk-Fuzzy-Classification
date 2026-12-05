@@ -1,0 +1,9 @@
+feature,q10_train_raw,q90_train_raw,q90_minus_q10_train_raw,positive_range
+Age,20.0,34.0,14.0,True
+Body Temperature(F) ,97.3,100.0,2.700000000000003,True
+Heart rate(bpm),68.0,127.0,59.0,True
+Systolic Blood Pressure(mm Hg),106.0,156.0,50.0,True
+Diastolic Blood Pressure(mm Hg),80.0,98.0,18.0,True
+BMI(kg/m 2),18.8,24.4,5.599999999999998,True
+Blood Glucose(HbA1c),32.0,44.0,12.0,True
+Blood Glucose(Fasting hour-mg/dl),4.2,6.7,2.5,True

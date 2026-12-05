@@ -1,0 +1,3 @@
+method,runs,ARI_mean,ARI_sd,ARI_min,FPC_mean,entropy_mean,Xie_Beni_mean,iterations_mean,iterations_min,iterations_max,converged_count
+kmeans_init,5,1.0,0.0,1.0,0.7547363586628719,0.47417463066074567,0.09061008308027368,8.0,8,8,5
+random_init,5,1.0,0.0,1.0,0.7547363589648275,0.47417462921701625,0.09061008385221839,16.8,15,20,5

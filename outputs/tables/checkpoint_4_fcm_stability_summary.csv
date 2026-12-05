@@ -1,0 +1,4 @@
+scaler,mean,median,std
+MinMaxScaler,0.9997771437979089,1.0,0.00028770611976594265
+RobustScaler,1.0,1.0,0.0
+StandardScaler,1.0,1.0,0.0

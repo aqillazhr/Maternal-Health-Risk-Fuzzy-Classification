@@ -1,0 +1,8 @@
+config,pair_count,mean,median,std,min,max
+MinMaxScaler_KMeansInit,10,1.0,1.0,0.0,1.0,1.0
+MinMaxScaler_RandomInit,10,0.9997771437979089,1.0,0.00028770611976594265,0.9994428594947723,1.0
+RobustScaler_10_90_KMeansInit,10,1.0,1.0,0.0,1.0,1.0
+RobustScaler_25_75_KMeansInit,10,1.0,1.0,0.0,1.0,1.0
+RobustScaler_25_75_RandomInit,10,1.0,1.0,0.0,1.0,1.0
+StandardScaler_KMeansInit,10,1.0,1.0,0.0,1.0,1.0
+StandardScaler_RandomInit,10,1.0,1.0,0.0,1.0,1.0

@@ -1,0 +1,51 @@
+# Dataset pribadi/lokal; jangan commit data per baris
+dataset/raw/
+dataset/processed/
+
+# Rahasia dan konfigurasi lokal
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# Pengujian dan analisis lokal
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Sistem operasi dan editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Log dan file sementara
+*.log
+*.tmp
+*.swp
+*.swo
+
+# Hasil membership per observasi; simpan lokal
+outputs/tables/*membership_train*.csv
+outputs/tables/*membership_validation*.csv
+outputs/sanity_check/tables/*membership_by_sample.csv
+
+# Dokumen tugas besar pribadi
+/Proyek Besar Individu.md
+/Proyek Besar Individu.pdf

@@ -1,0 +1,281 @@
+config,seed,feature,center_spread_scaled
+MinMaxScaler_RandomInit,11,Age,5.12577729039343e-07
+MinMaxScaler_RandomInit,11,Body Temperature(F) ,5.814756653954589e-08
+MinMaxScaler_RandomInit,11,Heart rate(bpm),5.478766606503704e-07
+MinMaxScaler_RandomInit,11,Systolic Blood Pressure(mm Hg),5.139103610440898e-07
+MinMaxScaler_RandomInit,11,Diastolic Blood Pressure(mm Hg),2.8307325511400805e-07
+MinMaxScaler_RandomInit,11,BMI(kg/m 2),3.9833762183194565e-07
+MinMaxScaler_RandomInit,11,Blood Glucose(HbA1c),1.0676171882662011e-06
+MinMaxScaler_RandomInit,11,Blood Glucose(Fasting hour-mg/dl),2.9210736179896557e-07
+MinMaxScaler_RandomInit,21,Age,6.072740468821003e-07
+MinMaxScaler_RandomInit,21,Body Temperature(F) ,6.888999537491003e-08
+MinMaxScaler_RandomInit,21,Heart rate(bpm),6.490957868421354e-07
+MinMaxScaler_RandomInit,21,Systolic Blood Pressure(mm Hg),6.088572243045931e-07
+MinMaxScaler_RandomInit,21,Diastolic Blood Pressure(mm Hg),3.353703120212437e-07
+MinMaxScaler_RandomInit,21,BMI(kg/m 2),4.719305246037031e-07
+MinMaxScaler_RandomInit,21,Blood Glucose(HbA1c),1.2648540738124936e-06
+MinMaxScaler_RandomInit,21,Blood Glucose(Fasting hour-mg/dl),3.460705836344502e-07
+MinMaxScaler_RandomInit,42,Age,5.641245885423807e-07
+MinMaxScaler_RandomInit,42,Body Temperature(F) ,6.399514845822907e-08
+MinMaxScaler_RandomInit,42,Heart rate(bpm),6.029705277299513e-07
+MinMaxScaler_RandomInit,42,Systolic Blood Pressure(mm Hg),5.655831693540669e-07
+MinMaxScaler_RandomInit,42,Diastolic Blood Pressure(mm Hg),3.1153908924830276e-07
+MinMaxScaler_RandomInit,42,BMI(kg/m 2),4.3839435387438286e-07
+MinMaxScaler_RandomInit,42,Blood Glucose(HbA1c),1.1749791268278464e-06
+MinMaxScaler_RandomInit,42,Blood Glucose(Fasting hour-mg/dl),3.214860930245145e-07
+MinMaxScaler_RandomInit,73,Age,5.422576438429694e-07
+MinMaxScaler_RandomInit,73,Body Temperature(F) ,6.151451104052796e-08
+MinMaxScaler_RandomInit,73,Heart rate(bpm),5.795977970901589e-07
+MinMaxScaler_RandomInit,73,Systolic Blood Pressure(mm Hg),5.436598737862397e-07
+MinMaxScaler_RandomInit,73,Diastolic Blood Pressure(mm Hg),2.994630354802297e-07
+MinMaxScaler_RandomInit,73,BMI(kg/m 2),4.214015699721685e-07
+MinMaxScaler_RandomInit,73,Blood Glucose(HbA1c),1.129433521707135e-06
+MinMaxScaler_RandomInit,73,Blood Glucose(Fasting hour-mg/dl),3.0902413900024683e-07
+MinMaxScaler_RandomInit,101,Age,5.746954063190479e-07
+MinMaxScaler_RandomInit,101,Body Temperature(F) ,6.519432882434728e-08
+MinMaxScaler_RandomInit,101,Heart rate(bpm),6.1426223657568e-07
+MinMaxScaler_RandomInit,101,Systolic Blood Pressure(mm Hg),5.761590604613787e-07
+MinMaxScaler_RandomInit,101,Diastolic Blood Pressure(mm Hg),3.173737273542976e-07
+MinMaxScaler_RandomInit,101,BMI(kg/m 2),4.466057087482156e-07
+MinMaxScaler_RandomInit,101,Blood Glucose(HbA1c),1.196986777973752e-06
+MinMaxScaler_RandomInit,101,Blood Glucose(Fasting hour-mg/dl),3.2751869460945215e-07
+StandardScaler_RandomInit,11,Age,4.125142756834388e-06
+StandardScaler_RandomInit,11,Body Temperature(F) ,6.29382365702247e-07
+StandardScaler_RandomInit,11,Heart rate(bpm),3.0091971054782296e-06
+StandardScaler_RandomInit,11,Systolic Blood Pressure(mm Hg),1.3611754801607277e-06
+StandardScaler_RandomInit,11,Diastolic Blood Pressure(mm Hg),4.13234259111281e-06
+StandardScaler_RandomInit,11,BMI(kg/m 2),4.750183093605039e-06
+StandardScaler_RandomInit,11,Blood Glucose(HbA1c),3.1849811990598527e-06
+StandardScaler_RandomInit,11,Blood Glucose(Fasting hour-mg/dl),2.0298517372173465e-06
+StandardScaler_RandomInit,21,Age,4.038957552517076e-06
+StandardScaler_RandomInit,21,Body Temperature(F) ,6.162325967719915e-07
+StandardScaler_RandomInit,21,Heart rate(bpm),2.9463264381814197e-06
+StandardScaler_RandomInit,21,Systolic Blood Pressure(mm Hg),1.3327370046275048e-06
+StandardScaler_RandomInit,21,Diastolic Blood Pressure(mm Hg),4.0460057341274545e-06
+StandardScaler_RandomInit,21,BMI(kg/m 2),4.650947984238336e-06
+StandardScaler_RandomInit,21,Blood Glucose(HbA1c),3.1184372323176967e-06
+StandardScaler_RandomInit,21,Blood Glucose(Fasting hour-mg/dl),1.987437266964299e-06
+StandardScaler_RandomInit,42,Age,3.897856091154802e-06
+StandardScaler_RandomInit,42,Body Temperature(F) ,5.947048089087409e-07
+StandardScaler_RandomInit,42,Heart rate(bpm),2.843396843098839e-06
+StandardScaler_RandomInit,42,Systolic Blood Pressure(mm Hg),1.2861775534047228e-06
+StandardScaler_RandomInit,42,Diastolic Blood Pressure(mm Hg),3.904659577543441e-06
+StandardScaler_RandomInit,42,BMI(kg/m 2),4.48845551863319e-06
+StandardScaler_RandomInit,42,Blood Glucose(HbA1c),3.0094958025939827e-06
+StandardScaler_RandomInit,42,Blood Glucose(Fasting hour-mg/dl),1.918012735809386e-06
+StandardScaler_RandomInit,73,Age,4.231449373305314e-06
+StandardScaler_RandomInit,73,Body Temperature(F) ,6.456017961827541e-07
+StandardScaler_RandomInit,73,Heart rate(bpm),3.0867453262007768e-06
+StandardScaler_RandomInit,73,Systolic Blood Pressure(mm Hg),1.3962535172354442e-06
+StandardScaler_RandomInit,73,Diastolic Blood Pressure(mm Hg),4.238834716187688e-06
+StandardScaler_RandomInit,73,BMI(kg/m 2),4.872597401077061e-06
+StandardScaler_RandomInit,73,Blood Glucose(HbA1c),3.2670594577842795e-06
+StandardScaler_RandomInit,73,Blood Glucose(Fasting hour-mg/dl),2.0821617817502403e-06
+StandardScaler_RandomInit,101,Age,4.125670815488176e-06
+StandardScaler_RandomInit,101,Body Temperature(F) ,6.294627648998803e-07
+StandardScaler_RandomInit,101,Heart rate(bpm),3.009582009083583e-06
+StandardScaler_RandomInit,101,Systolic Blood Pressure(mm Hg),1.3613497734773353e-06
+StandardScaler_RandomInit,101,Diastolic Blood Pressure(mm Hg),4.132870881598384e-06
+StandardScaler_RandomInit,101,BMI(kg/m 2),4.750796082829901e-06
+StandardScaler_RandomInit,101,Blood Glucose(HbA1c),3.1853882250930796e-06
+StandardScaler_RandomInit,101,Blood Glucose(Fasting hour-mg/dl),2.0301085504852607e-06
+RobustScaler_25_75_RandomInit,11,Age,0.5812664496500031
+RobustScaler_25_75_RandomInit,11,Body Temperature(F) ,28.561679147641662
+RobustScaler_25_75_RandomInit,11,Heart rate(bpm),1.0371974222558926
+RobustScaler_25_75_RandomInit,11,Systolic Blood Pressure(mm Hg),0.23299679818818786
+RobustScaler_25_75_RandomInit,11,Diastolic Blood Pressure(mm Hg),0.44935446096484616
+RobustScaler_25_75_RandomInit,11,BMI(kg/m 2),0.21004473668091628
+RobustScaler_25_75_RandomInit,11,Blood Glucose(HbA1c),0.16161898497642999
+RobustScaler_25_75_RandomInit,11,Blood Glucose(Fasting hour-mg/dl),0.12222935517045162
+RobustScaler_25_75_RandomInit,21,Age,0.5812664643949524
+RobustScaler_25_75_RandomInit,21,Body Temperature(F) ,28.561679754483876
+RobustScaler_25_75_RandomInit,21,Heart rate(bpm),1.037197406114886
+RobustScaler_25_75_RandomInit,21,Systolic Blood Pressure(mm Hg),0.2329968086658296
+RobustScaler_25_75_RandomInit,21,Diastolic Blood Pressure(mm Hg),0.4493544768702719
+RobustScaler_25_75_RandomInit,21,BMI(kg/m 2),0.21004473303833354
+RobustScaler_25_75_RandomInit,21,Blood Glucose(HbA1c),0.16161895944240312
+RobustScaler_25_75_RandomInit,21,Blood Glucose(Fasting hour-mg/dl),0.122229352776761
+RobustScaler_25_75_RandomInit,42,Age,0.5812664821357666
+RobustScaler_25_75_RandomInit,42,Body Temperature(F) ,28.561680201040375
+RobustScaler_25_75_RandomInit,42,Heart rate(bpm),1.0371974160606503
+RobustScaler_25_75_RandomInit,42,Systolic Blood Pressure(mm Hg),0.23299682053429227
+RobustScaler_25_75_RandomInit,42,Diastolic Blood Pressure(mm Hg),0.44935449591333565
+RobustScaler_25_75_RandomInit,42,BMI(kg/m 2),0.21004471730523006
+RobustScaler_25_75_RandomInit,42,Blood Glucose(HbA1c),0.16161893131414387
+RobustScaler_25_75_RandomInit,42,Blood Glucose(Fasting hour-mg/dl),0.12222935105870836
+RobustScaler_25_75_RandomInit,73,Age,0.5812665038457173
+RobustScaler_25_75_RandomInit,73,Body Temperature(F) ,28.56167985797552
+RobustScaler_25_75_RandomInit,73,Heart rate(bpm),1.037197520346165
+RobustScaler_25_75_RandomInit,73,Systolic Blood Pressure(mm Hg),0.23299683274309846
+RobustScaler_25_75_RandomInit,73,Diastolic Blood Pressure(mm Hg),0.4493545189219799
+RobustScaler_25_75_RandomInit,73,BMI(kg/m 2),0.21004466244876877
+RobustScaler_25_75_RandomInit,73,Blood Glucose(HbA1c),0.16161890502872575
+RobustScaler_25_75_RandomInit,73,Blood Glucose(Fasting hour-mg/dl),0.12222935260113897
+RobustScaler_25_75_RandomInit,101,Age,0.5812664952529073
+RobustScaler_25_75_RandomInit,101,Body Temperature(F) ,28.561680095234262
+RobustScaler_25_75_RandomInit,101,Heart rate(bpm),1.0371974685618826
+RobustScaler_25_75_RandomInit,101,Systolic Blood Pressure(mm Hg),0.23299682817492995
+RobustScaler_25_75_RandomInit,101,Diastolic Blood Pressure(mm Hg),0.44935450984878905
+RobustScaler_25_75_RandomInit,101,BMI(kg/m 2),0.21004468822246064
+RobustScaler_25_75_RandomInit,101,Blood Glucose(HbA1c),0.16161891450439406
+RobustScaler_25_75_RandomInit,101,Blood Glucose(Fasting hour-mg/dl),0.12222935157485403
+MinMaxScaler_KMeansInit,11,Age,5.145115978266723e-07
+MinMaxScaler_KMeansInit,11,Body Temperature(F) ,5.836694783045715e-08
+MinMaxScaler_KMeansInit,11,Heart rate(bpm),5.499396203978435e-07
+MinMaxScaler_KMeansInit,11,Systolic Blood Pressure(mm Hg),5.158377185399132e-07
+MinMaxScaler_KMeansInit,11,Diastolic Blood Pressure(mm Hg),2.8413959740625216e-07
+MinMaxScaler_KMeansInit,11,BMI(kg/m 2),3.9983913774355173e-07
+MinMaxScaler_KMeansInit,11,Blood Glucose(HbA1c),1.0716412315869839e-06
+MinMaxScaler_KMeansInit,11,Blood Glucose(Fasting hour-mg/dl),2.9321357208900167e-07
+MinMaxScaler_KMeansInit,21,Age,5.145115978266723e-07
+MinMaxScaler_KMeansInit,21,Body Temperature(F) ,5.836694783045715e-08
+MinMaxScaler_KMeansInit,21,Heart rate(bpm),5.499396203978435e-07
+MinMaxScaler_KMeansInit,21,Systolic Blood Pressure(mm Hg),5.158377185399132e-07
+MinMaxScaler_KMeansInit,21,Diastolic Blood Pressure(mm Hg),2.8413959740625216e-07
+MinMaxScaler_KMeansInit,21,BMI(kg/m 2),3.9983913774355173e-07
+MinMaxScaler_KMeansInit,21,Blood Glucose(HbA1c),1.0716412315869839e-06
+MinMaxScaler_KMeansInit,21,Blood Glucose(Fasting hour-mg/dl),2.9321357208900167e-07
+MinMaxScaler_KMeansInit,42,Age,5.14508507798439e-07
+MinMaxScaler_KMeansInit,42,Body Temperature(F) ,5.836659838776015e-08
+MinMaxScaler_KMeansInit,42,Heart rate(bpm),5.499363149308323e-07
+MinMaxScaler_KMeansInit,42,Systolic Blood Pressure(mm Hg),5.158346177980278e-07
+MinMaxScaler_KMeansInit,42,Diastolic Blood Pressure(mm Hg),2.8413789165959713e-07
+MinMaxScaler_KMeansInit,42,BMI(kg/m 2),3.9983673405519227e-07
+MinMaxScaler_KMeansInit,42,Blood Glucose(HbA1c),1.0716347917383295e-06
+MinMaxScaler_KMeansInit,42,Blood Glucose(Fasting hour-mg/dl),2.932118132181749e-07
+MinMaxScaler_KMeansInit,73,Age,5.145085074653721e-07
+MinMaxScaler_KMeansInit,73,Body Temperature(F) ,5.8366598332249e-08
+MinMaxScaler_KMeansInit,73,Heart rate(bpm),5.499363144312319e-07
+MinMaxScaler_KMeansInit,73,Systolic Blood Pressure(mm Hg),5.158346181310947e-07
+MinMaxScaler_KMeansInit,73,Diastolic Blood Pressure(mm Hg),2.841378914375525e-07
+MinMaxScaler_KMeansInit,73,BMI(kg/m 2),3.998367337776365e-07
+MinMaxScaler_KMeansInit,73,Blood Glucose(HbA1c),1.0716347916828184e-06
+MinMaxScaler_KMeansInit,73,Blood Glucose(Fasting hour-mg/dl),2.932118134402195e-07
+MinMaxScaler_KMeansInit,101,Age,5.147192457255478e-07
+MinMaxScaler_KMeansInit,101,Body Temperature(F) ,5.839050476463825e-08
+MinMaxScaler_KMeansInit,101,Heart rate(bpm),5.501615709113672e-07
+MinMaxScaler_KMeansInit,101,Systolic Blood Pressure(mm Hg),5.160459121689165e-07
+MinMaxScaler_KMeansInit,101,Diastolic Blood Pressure(mm Hg),2.842542746184229e-07
+MinMaxScaler_KMeansInit,101,BMI(kg/m 2),4.0000050405275545e-07
+MinMaxScaler_KMeansInit,101,Blood Glucose(HbA1c),1.072073731955836e-06
+MinMaxScaler_KMeansInit,101,Blood Glucose(Fasting hour-mg/dl),2.9333190509905904e-07
+StandardScaler_KMeansInit,11,Age,3.735445099008992e-06
+StandardScaler_KMeansInit,11,Body Temperature(F) ,5.699248736003662e-07
+StandardScaler_KMeansInit,11,Heart rate(bpm),2.7249208040304564e-06
+StandardScaler_KMeansInit,11,Systolic Blood Pressure(mm Hg),1.2325868888529486e-06
+StandardScaler_KMeansInit,11,Diastolic Blood Pressure(mm Hg),3.741962961717655e-06
+StandardScaler_KMeansInit,11,BMI(kg/m 2),4.301451589033349e-06
+StandardScaler_KMeansInit,11,Blood Glucose(HbA1c),2.8840977422095328e-06
+StandardScaler_KMeansInit,11,Blood Glucose(Fasting hour-mg/dl),1.83808585641831e-06
+StandardScaler_KMeansInit,21,Age,3.740180202716174e-06
+StandardScaler_KMeansInit,21,Body Temperature(F) ,5.706473192320319e-07
+StandardScaler_KMeansInit,21,Heart rate(bpm),2.7283749541056614e-06
+StandardScaler_KMeansInit,21,Systolic Blood Pressure(mm Hg),1.2341493334425178e-06
+StandardScaler_KMeansInit,21,Diastolic Blood Pressure(mm Hg),3.7467063307160426e-06
+StandardScaler_KMeansInit,21,BMI(kg/m 2),4.30690414800974e-06
+StandardScaler_KMeansInit,21,Blood Glucose(HbA1c),2.8877536690064037e-06
+StandardScaler_KMeansInit,21,Blood Glucose(Fasting hour-mg/dl),1.8404158543434862e-06
+StandardScaler_KMeansInit,42,Age,3.7413511949295116e-06
+StandardScaler_KMeansInit,42,Body Temperature(F) ,5.708259800903715e-07
+StandardScaler_KMeansInit,42,Heart rate(bpm),2.7292291659079137e-06
+StandardScaler_KMeansInit,42,Systolic Blood Pressure(mm Hg),1.234535726332505e-06
+StandardScaler_KMeansInit,42,Diastolic Blood Pressure(mm Hg),3.747879366444473e-06
+StandardScaler_KMeansInit,42,BMI(kg/m 2),4.308252570198672e-06
+StandardScaler_KMeansInit,42,Blood Glucose(HbA1c),2.888657780065333e-06
+StandardScaler_KMeansInit,42,Blood Glucose(Fasting hour-mg/dl),1.8409920614956292e-06
+StandardScaler_KMeansInit,73,Age,3.741369335701794e-06
+StandardScaler_KMeansInit,73,Body Temperature(F) ,5.708287483533218e-07
+StandardScaler_KMeansInit,73,Heart rate(bpm),2.7292423999685278e-06
+StandardScaler_KMeansInit,73,Systolic Blood Pressure(mm Hg),1.2345417121172259e-06
+StandardScaler_KMeansInit,73,Diastolic Blood Pressure(mm Hg),3.7478975408149695e-06
+StandardScaler_KMeansInit,73,BMI(kg/m 2),4.308273446058892e-06
+StandardScaler_KMeansInit,73,Blood Glucose(HbA1c),2.8886717881805126e-06
+StandardScaler_KMeansInit,73,Blood Glucose(Fasting hour-mg/dl),1.841000996268966e-06
+StandardScaler_KMeansInit,101,Age,3.7363468638359554e-06
+StandardScaler_KMeansInit,101,Body Temperature(F) ,5.700624583210427e-07
+StandardScaler_KMeansInit,101,Heart rate(bpm),2.7255786216544203e-06
+StandardScaler_KMeansInit,101,Systolic Blood Pressure(mm Hg),1.2328844445251445e-06
+StandardScaler_KMeansInit,101,Diastolic Blood Pressure(mm Hg),3.7428663023541387e-06
+StandardScaler_KMeansInit,101,BMI(kg/m 2),4.302489975786814e-06
+StandardScaler_KMeansInit,101,Blood Glucose(HbA1c),2.884793987605815e-06
+StandardScaler_KMeansInit,101,Blood Glucose(Fasting hour-mg/dl),1.8385295945066435e-06
+RobustScaler_25_75_KMeansInit,11,Age,0.5812662028533916
+RobustScaler_25_75_KMeansInit,11,Body Temperature(F) ,28.561673384819663
+RobustScaler_25_75_KMeansInit,11,Heart rate(bpm),1.0371972373677438
+RobustScaler_25_75_KMeansInit,11,Systolic Blood Pressure(mm Hg),0.2329966342525383
+RobustScaler_25_75_KMeansInit,11,Diastolic Blood Pressure(mm Hg),0.4493541962013799
+RobustScaler_25_75_KMeansInit,11,BMI(kg/m 2),0.21004497353286034
+RobustScaler_25_75_KMeansInit,11,Blood Glucose(HbA1c),0.1616193721653386
+RobustScaler_25_75_KMeansInit,11,Blood Glucose(Fasting hour-mg/dl),0.12222937722942673
+RobustScaler_25_75_KMeansInit,21,Age,0.5812662028533916
+RobustScaler_25_75_KMeansInit,21,Body Temperature(F) ,28.561673384819663
+RobustScaler_25_75_KMeansInit,21,Heart rate(bpm),1.0371972373677438
+RobustScaler_25_75_KMeansInit,21,Systolic Blood Pressure(mm Hg),0.2329966342525383
+RobustScaler_25_75_KMeansInit,21,Diastolic Blood Pressure(mm Hg),0.4493541962013799
+RobustScaler_25_75_KMeansInit,21,BMI(kg/m 2),0.21004497353286034
+RobustScaler_25_75_KMeansInit,21,Blood Glucose(HbA1c),0.1616193721653386
+RobustScaler_25_75_KMeansInit,21,Blood Glucose(Fasting hour-mg/dl),0.12222937722942673
+RobustScaler_25_75_KMeansInit,42,Age,0.5812662028533916
+RobustScaler_25_75_KMeansInit,42,Body Temperature(F) ,28.561673384819663
+RobustScaler_25_75_KMeansInit,42,Heart rate(bpm),1.0371972373677438
+RobustScaler_25_75_KMeansInit,42,Systolic Blood Pressure(mm Hg),0.2329966342525383
+RobustScaler_25_75_KMeansInit,42,Diastolic Blood Pressure(mm Hg),0.4493541962013799
+RobustScaler_25_75_KMeansInit,42,BMI(kg/m 2),0.21004497353286034
+RobustScaler_25_75_KMeansInit,42,Blood Glucose(HbA1c),0.1616193721653386
+RobustScaler_25_75_KMeansInit,42,Blood Glucose(Fasting hour-mg/dl),0.12222937722942673
+RobustScaler_25_75_KMeansInit,73,Age,0.5812662028533916
+RobustScaler_25_75_KMeansInit,73,Body Temperature(F) ,28.561673384819663
+RobustScaler_25_75_KMeansInit,73,Heart rate(bpm),1.0371972373677438
+RobustScaler_25_75_KMeansInit,73,Systolic Blood Pressure(mm Hg),0.2329966342525383
+RobustScaler_25_75_KMeansInit,73,Diastolic Blood Pressure(mm Hg),0.4493541962013799
+RobustScaler_25_75_KMeansInit,73,BMI(kg/m 2),0.21004497353286034
+RobustScaler_25_75_KMeansInit,73,Blood Glucose(HbA1c),0.1616193721653386
+RobustScaler_25_75_KMeansInit,73,Blood Glucose(Fasting hour-mg/dl),0.12222937722942673
+RobustScaler_25_75_KMeansInit,101,Age,0.5812662028533916
+RobustScaler_25_75_KMeansInit,101,Body Temperature(F) ,28.561673384819663
+RobustScaler_25_75_KMeansInit,101,Heart rate(bpm),1.0371972373677438
+RobustScaler_25_75_KMeansInit,101,Systolic Blood Pressure(mm Hg),0.2329966342525383
+RobustScaler_25_75_KMeansInit,101,Diastolic Blood Pressure(mm Hg),0.4493541962013799
+RobustScaler_25_75_KMeansInit,101,BMI(kg/m 2),0.21004497353286034
+RobustScaler_25_75_KMeansInit,101,Blood Glucose(HbA1c),0.1616193721653386
+RobustScaler_25_75_KMeansInit,101,Blood Glucose(Fasting hour-mg/dl),0.12222937722942673
+RobustScaler_10_90_KMeansInit,11,Age,2.3184883125720868e-06
+RobustScaler_10_90_KMeansInit,11,Body Temperature(F) ,4.258746155588744e-07
+RobustScaler_10_90_KMeansInit,11,Heart rate(bpm),1.4800854963997745e-06
+RobustScaler_10_90_KMeansInit,11,Systolic Blood Pressure(mm Hg),4.890524037855226e-07
+RobustScaler_10_90_KMeansInit,11,Diastolic Blood Pressure(mm Hg),2.4531065472080393e-06
+RobustScaler_10_90_KMeansInit,11,BMI(kg/m 2),2.3105112760823943e-06
+RobustScaler_10_90_KMeansInit,11,Blood Glucose(HbA1c),1.3685644179410594e-06
+RobustScaler_10_90_KMeansInit,11,Blood Glucose(Fasting hour-mg/dl),8.697548756347873e-07
+RobustScaler_10_90_KMeansInit,21,Age,2.3183268013510228e-06
+RobustScaler_10_90_KMeansInit,21,Body Temperature(F) ,4.258449480126769e-07
+RobustScaler_10_90_KMeansInit,21,Heart rate(bpm),1.4799823894878772e-06
+RobustScaler_10_90_KMeansInit,21,Systolic Blood Pressure(mm Hg),4.890183355095445e-07
+RobustScaler_10_90_KMeansInit,21,Diastolic Blood Pressure(mm Hg),2.452935657815125e-06
+RobustScaler_10_90_KMeansInit,21,BMI(kg/m 2),2.310350322096144e-06
+RobustScaler_10_90_KMeansInit,21,Blood Glucose(HbA1c),1.3684690805502997e-06
+RobustScaler_10_90_KMeansInit,21,Blood Glucose(Fasting hour-mg/dl),8.696942861985413e-07
+RobustScaler_10_90_KMeansInit,42,Age,2.3187275548924857e-06
+RobustScaler_10_90_KMeansInit,42,Body Temperature(F) ,4.259185611213412e-07
+RobustScaler_10_90_KMeansInit,42,Heart rate(bpm),1.4802382244522017e-06
+RobustScaler_10_90_KMeansInit,42,Systolic Blood Pressure(mm Hg),4.891028687926957e-07
+RobustScaler_10_90_KMeansInit,42,Diastolic Blood Pressure(mm Hg),2.453359680611167e-06
+RobustScaler_10_90_KMeansInit,42,BMI(kg/m 2),2.3107496946624118e-06
+RobustScaler_10_90_KMeansInit,42,Blood Glucose(HbA1c),1.36870563866541e-06
+RobustScaler_10_90_KMeansInit,42,Blood Glucose(Fasting hour-mg/dl),8.698446248983638e-07
+RobustScaler_10_90_KMeansInit,73,Age,2.3186055520402205e-06
+RobustScaler_10_90_KMeansInit,73,Body Temperature(F) ,4.2589615169286166e-07
+RobustScaler_10_90_KMeansInit,73,Heart rate(bpm),1.4801603405861785e-06
+RobustScaler_10_90_KMeansInit,73,Systolic Blood Pressure(mm Hg),4.890771337501265e-07
+RobustScaler_10_90_KMeansInit,73,Diastolic Blood Pressure(mm Hg),2.4532305956288802e-06
+RobustScaler_10_90_KMeansInit,73,BMI(kg/m 2),2.3106281063813017e-06
+RobustScaler_10_90_KMeansInit,73,Blood Glucose(HbA1c),1.3686336231208407e-06
+RobustScaler_10_90_KMeansInit,73,Blood Glucose(Fasting hour-mg/dl),8.697988595623984e-07
+RobustScaler_10_90_KMeansInit,101,Age,2.315613488734769e-06
+RobustScaler_10_90_KMeansInit,101,Body Temperature(F) ,4.2534654832310226e-07
+RobustScaler_10_90_KMeansInit,101,Heart rate(bpm),1.4782502548854604e-06
+RobustScaler_10_90_KMeansInit,101,Systolic Blood Pressure(mm Hg),4.884460012496983e-07
+RobustScaler_10_90_KMeansInit,101,Diastolic Blood Pressure(mm Hg),2.450064800360585e-06
+RobustScaler_10_90_KMeansInit,101,BMI(kg/m 2),2.307646356326104e-06
+RobustScaler_10_90_KMeansInit,101,Blood Glucose(HbA1c),1.366867457403692e-06
+RobustScaler_10_90_KMeansInit,101,Blood Glucose(Fasting hour-mg/dl),8.686764117193935e-07

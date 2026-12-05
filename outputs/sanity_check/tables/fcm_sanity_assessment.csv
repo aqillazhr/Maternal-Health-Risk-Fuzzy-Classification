@@ -1,0 +1,3 @@
+method,all_seeds_ARI_at_least_threshold,minimum_ARI,minimum_hard_cluster_count_all_clusters,minimum_FPC,maximum_partition_entropy,minimum_center_distance,sanity_check_pass
+kmeans_init,True,1.0,300,0.7547363586628718,0.47417463066074567,4.100897586828398,True
+random_init,True,1.0,300,0.7547363587654145,0.4741746300140124,4.100897547160977,True
