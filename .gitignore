@@ -45,6 +45,7 @@ Thumbs.db
 outputs/tables/*membership_train*.csv
 outputs/tables/*membership_validation*.csv
 outputs/sanity_check/tables/*membership_by_sample.csv
+outputs/tables/checkpoint_7_mamdani_train_fit_inference.csv
 
 # Dokumen tugas besar pribadi
 /Proyek Besar Individu.md

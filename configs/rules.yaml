@@ -1,0 +1,171 @@
+version: 1
+description: >-
+  Generalized data-driven Mamdani rules approved for the initial Checkpoint 7
+  implementation. The same rule base is used for S1, S2, and S3.
+features:
+  - Diastolic Blood Pressure(mm Hg)
+  - Heart rate(bpm)
+  - Age
+  - BMI(kg/m 2)
+rules:
+  - id: G-L1
+    antecedent:
+      and:
+        - feature: Diastolic Blood Pressure(mm Hg)
+          or: [Low]
+        - feature: Heart rate(bpm)
+          or: [Medium]
+        - feature: Age
+          or: [Low]
+        - feature: BMI(kg/m 2)
+          or: [Low, Medium, High]
+    expression: >-
+      (Diastolic Blood Pressure(mm Hg) is Low) AND (Heart rate(bpm) is Medium)
+      AND (Age is Low) AND (BMI(kg/m 2) is Low OR Medium OR High)
+    consequent: Low Risk
+    rationale: Generalized block with consistent Low consequent in the training-pattern and fuzzy-weighted summaries.
+    source: Data-driven design assumption evaluated only on train_fit; not a clinical rule.
+
+  - id: G-L2
+    antecedent:
+      and:
+        - feature: Diastolic Blood Pressure(mm Hg)
+          or: [Medium]
+        - feature: Heart rate(bpm)
+          or: [Low, Medium]
+        - feature: Age
+          or: [Medium]
+        - feature: BMI(kg/m 2)
+          or: [Low, Medium, High]
+    expression: >-
+      (Diastolic Blood Pressure(mm Hg) is Medium) AND (Heart rate(bpm) is Low OR Medium)
+      AND (Age is Medium) AND (BMI(kg/m 2) is Low OR Medium OR High)
+    consequent: Low Risk
+    rationale: Adjacent Heart Rate terms and BMI ranks form a block with consistent Low consequent support.
+    source: Data-driven design assumption evaluated only on train_fit; not a clinical rule.
+
+  - id: G-L3
+    antecedent:
+      and:
+        - feature: Diastolic Blood Pressure(mm Hg)
+          or: [Medium]
+        - feature: Heart rate(bpm)
+          or: [Medium]
+        - feature: Age
+          or: [Low]
+        - feature: BMI(kg/m 2)
+          or: [Low, Medium]
+    expression: >-
+      (Diastolic Blood Pressure(mm Hg) is Medium) AND (Heart rate(bpm) is Medium)
+      AND (Age is Low) AND (BMI(kg/m 2) is Low OR Medium)
+    consequent: Low Risk
+    rationale: Low and Medium BMI cells agree on Low; the adjacent High BMI cell was excluded because its dominant hard-class margin was weak.
+    source: Data-driven design assumption evaluated only on train_fit; not a clinical rule.
+
+  - id: G-M1
+    antecedent:
+      and:
+        - feature: Diastolic Blood Pressure(mm Hg)
+          or: [High]
+        - feature: Heart rate(bpm)
+          or: [Medium]
+        - feature: Age
+          or: [High]
+        - feature: BMI(kg/m 2)
+          or: [Low, Medium, High]
+    expression: >-
+      (Diastolic Blood Pressure(mm Hg) is High) AND (Heart rate(bpm) is Medium)
+      AND (Age is High) AND (BMI(kg/m 2) is Low OR Medium OR High)
+    consequent: Mid Risk
+    rationale: The three adjacent BMI cells consistently support Mid in hard and fuzzy-weighted summaries.
+    source: Data-driven design assumption evaluated only on train_fit; not a clinical rule.
+
+  - id: G-M2
+    antecedent:
+      and:
+        - feature: Diastolic Blood Pressure(mm Hg)
+          or: [Medium]
+        - feature: Heart rate(bpm)
+          or: [Low]
+        - feature: Age
+          or: [High]
+        - feature: BMI(kg/m 2)
+          or: [Low, Medium, High]
+    expression: >-
+      (Diastolic Blood Pressure(mm Hg) is Medium) AND (Heart rate(bpm) is Low)
+      AND (Age is High) AND (BMI(kg/m 2) is Low OR Medium OR High)
+    consequent: Mid Risk
+    rationale: Adjacent BMI cells agree on Mid, though dominant C assignment has a comparatively narrow Mid margin.
+    source: Data-driven design assumption evaluated only on train_fit; not a clinical rule.
+
+  - id: G-M3
+    antecedent:
+      and:
+        - feature: Diastolic Blood Pressure(mm Hg)
+          or: [Medium]
+        - feature: Heart rate(bpm)
+          or: [Medium]
+        - feature: Age
+          or: [High]
+        - feature: BMI(kg/m 2)
+          or: [Medium, High]
+    expression: >-
+      (Diastolic Blood Pressure(mm Hg) is Medium) AND (Heart rate(bpm) is Medium)
+      AND (Age is High) AND (BMI(kg/m 2) is Medium OR High)
+    consequent: Mid Risk
+    rationale: Medium and High BMI cells support Mid; BMI Low was excluded because its hard-class margin is weaker.
+    source: Data-driven design assumption evaluated only on train_fit; not a clinical rule.
+
+  - id: G-H1
+    antecedent:
+      and:
+        - feature: Diastolic Blood Pressure(mm Hg)
+          or: [Low]
+        - feature: Heart rate(bpm)
+          or: [High]
+        - feature: Age
+          or: [Low]
+        - feature: BMI(kg/m 2)
+          or: [Low, Medium, High]
+    expression: >-
+      (Diastolic Blood Pressure(mm Hg) is Low) AND (Heart rate(bpm) is High)
+      AND (Age is Low) AND (BMI(kg/m 2) is Low OR Medium OR High)
+    consequent: High Risk
+    rationale: The three adjacent BMI cells have a consistent High majority and fuzzy-weighted vote, with lower support than other High rules.
+    source: Data-driven design assumption evaluated only on train_fit; not a clinical rule.
+
+  - id: G-H2
+    antecedent:
+      and:
+        - feature: Diastolic Blood Pressure(mm Hg)
+          or: [Medium, High]
+        - feature: Heart rate(bpm)
+          or: [High]
+        - feature: Age
+          or: [Medium]
+        - feature: BMI(kg/m 2)
+          or: [Low, Medium, High]
+    expression: >-
+      (Diastolic Blood Pressure(mm Hg) is Medium OR High) AND (Heart rate(bpm) is High)
+      AND (Age is Medium) AND (BMI(kg/m 2) is Low OR Medium OR High)
+    consequent: High Risk
+    rationale: Adjacent Diastolic BP and BMI cells consistently support High; the fuzzy-weighted Mid share remains material.
+    source: Data-driven design assumption evaluated only on train_fit; not a clinical rule.
+
+  - id: G-H3
+    antecedent:
+      and:
+        - feature: Diastolic Blood Pressure(mm Hg)
+          or: [Medium]
+        - feature: Heart rate(bpm)
+          or: [High]
+        - feature: Age
+          or: [High]
+        - feature: BMI(kg/m 2)
+          or: [Low, Medium, High]
+    expression: >-
+      (Diastolic Blood Pressure(mm Hg) is Medium) AND (Heart rate(bpm) is High)
+      AND (Age is High) AND (BMI(kg/m 2) is Low OR Medium OR High)
+    consequent: High Risk
+    rationale: The three adjacent BMI cells consistently support High in dominant and fuzzy-weighted summaries.
+    source: Data-driven design assumption evaluated only on train_fit; not a clinical rule.
