@@ -1,0 +1,41 @@
+feature,seed_a,seed_b,ARI_hard_partition
+Diastolic Blood Pressure(mm Hg),11,21,1.0
+Diastolic Blood Pressure(mm Hg),11,42,1.0
+Diastolic Blood Pressure(mm Hg),11,73,1.0
+Diastolic Blood Pressure(mm Hg),11,101,1.0
+Diastolic Blood Pressure(mm Hg),21,42,1.0
+Diastolic Blood Pressure(mm Hg),21,73,1.0
+Diastolic Blood Pressure(mm Hg),21,101,1.0
+Diastolic Blood Pressure(mm Hg),42,73,1.0
+Diastolic Blood Pressure(mm Hg),42,101,1.0
+Diastolic Blood Pressure(mm Hg),73,101,1.0
+Heart rate(bpm),11,21,1.0
+Heart rate(bpm),11,42,1.0
+Heart rate(bpm),11,73,1.0
+Heart rate(bpm),11,101,1.0
+Heart rate(bpm),21,42,1.0
+Heart rate(bpm),21,73,1.0
+Heart rate(bpm),21,101,1.0
+Heart rate(bpm),42,73,1.0
+Heart rate(bpm),42,101,1.0
+Heart rate(bpm),73,101,1.0
+Age,11,21,1.0
+Age,11,42,1.0
+Age,11,73,1.0
+Age,11,101,1.0
+Age,21,42,1.0
+Age,21,73,1.0
+Age,21,101,1.0
+Age,42,73,1.0
+Age,42,101,1.0
+Age,73,101,1.0
+BMI(kg/m 2),11,21,1.0
+BMI(kg/m 2),11,42,1.0
+BMI(kg/m 2),11,73,1.0
+BMI(kg/m 2),11,101,1.0
+BMI(kg/m 2),21,42,1.0
+BMI(kg/m 2),21,73,1.0
+BMI(kg/m 2),21,101,1.0
+BMI(kg/m 2),42,73,1.0
+BMI(kg/m 2),42,101,1.0
+BMI(kg/m 2),73,101,1.0
