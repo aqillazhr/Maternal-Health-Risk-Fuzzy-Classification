@@ -1,57 +1,82 @@
-# Klasifikasi Maternal Health Risk dengan Fuzzy
+# Klasifikasi Risiko Kesehatan Maternal
 
-Proyek individu mata kuliah Komputasi Lunak ini mengembangkan sistem pendukung keputusan untuk mengklasifikasikan tingkat risiko maternal menggunakan **Fuzzy C-Means (FCM)**, **Fuzzy Mamdani**, dan **Particle Swarm Optimization (PSO)**.
+Proyek ini mengembangkan dan mengevaluasi klasifikasi risiko maternal menggunakan Fuzzy C-Means (FCM), sistem inferensi fuzzy Mamdani, dan Particle Swarm Optimization (PSO). Notebook adalah format utama eksperimen; modul di src menyediakan fungsi yang digunakan ulang oleh notebook.
 
-Notebook merupakan format utama eksperimen. Modul Python di folder src digunakan untuk fungsi yang dapat dipakai ulang.
+Sistem menghasilkan skor ordinal Mamdani 0–100 yang dipetakan ke Low Risk, Mid Risk, atau High Risk. Skor tersebut bukan probabilitas, diagnosis, maupun pengganti penilaian tenaga kesehatan.
 
-> **Batas penggunaan:** sistem dirancang menghasilkan skor risiko ordinal 0–100 yang dipetakan ke kategori risiko. Skor bukan probabilitas, diagnosis, atau pengganti penilaian klinis.
+## Daftar isi
 
-## Tujuan dan rancangan metode
+- [Status dan hasil akhir](#status-dan-hasil-akhir)
+- [Metode penelitian](#metode-penelitian)
+- [Dataset dan sumber](#dataset-dan-sumber)
+- [Menjalankan proyek setelah clone](#menjalankan-proyek-setelah-clone)
+- [Menjalankan tahap secara terpisah](#menjalankan-tahap-secara-terpisah)
+- [Struktur repository](#struktur-repository)
+- [Privasi dan batasan interpretasi](#privasi-dan-batasan-interpretasi)
+- [Dokumentasi dan artefak](#dokumentasi-dan-artefak)
+- [Sitasi dan atribusi](#sitasi-dan-atribusi)
 
-- **FCM** memeriksa struktur kelompok pada fitur klinis dan direncanakan menyediakan parameter awal berbasis data bagi fungsi keanggotaan Gaussian.
-- **Mamdani** menjadi sistem inferensi utama dengan input fitur klinis terpilih, rule base yang dapat dijelaskan, dan keluaran skor ordinal.
-- **PSO** direncanakan untuk mengoptimalkan parameter fungsi keanggotaan Mamdani.
-- FCM memakai delapan fitur numerik pada eksperimen yang telah ditetapkan. Input final Mamdani belum diputuskan.
-- Scaling untuk FCM di-fit hanya pada train_fit. Mamdani dirancang menggunakan satuan asli agar fungsi keanggotaan dan aturan dapat ditafsirkan.
+## Status dan hasil akhir
 
-## Dataset dan sumber
+Tahapan analisis dan pemodelan hingga evaluasi akhir pada test telah selesai. Notebook utama yang menyatukan alur penelitian adalah:
 
-### Dataset
+- [Full pipeline notebook](notebooks/maternal_health_risk_full_pipeline.ipynb)
 
-Hossain, M. M. (2025). *Maternal health risk data* (Version 1). Mendeley Data. [https://doi.org/10.17632/ckhgtgdg4f.1](https://doi.org/10.17632/ckhgtgdg4f.1)
+Notebook ini memuat ulang proses dari CSV mentah hingga evaluasi akhir, menggunakan ruang kerja sementara agar artefak checkpoint yang ada di repository tidak tertimpa. Notebook per tahap juga tersedia untuk memeriksa metode dan hasil secara terpisah.
 
-Halaman dataset Mendeley mencantumkan lisensi **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
+Ringkasan status tahapan:
 
-### Artikel ilmiah pendamping
+| Tahap | Cakupan | Status |
+|---|---|---|
+| 1 | Audit dataset, cleaning, dan pembagian train_fit/validation/test | Selesai dan diverifikasi. |
+| 2 | EDA deskriptif pada train_fit | Selesai. |
+| 3 | Analisis statistik, redundansi, dan penetapan empat fitur Mamdani | Selesai; DBP, Heart Rate, Age, dan BMI digunakan. |
+| 4–4d | FCM multivariat, sensitivitas inisialisasi, sanity check sintetis, dan clusterability | Selesai; tidak ada scaler multivariat yang ditetapkan sebagai pemenang universal. |
+| 5–6 | Feature-wise FCM dan audit Gaussian | Selesai; parameter representatif dan diagnostik coverage tersedia. |
+| 7 | Inference system Mamdani dengan sembilan generalized rules | Selesai. |
+| 8 | Optimasi PSO lima seed | Selesai; seed 42 dipilih melalui validation. |
+| 9 | Seleksi baseline pada validation dan evaluasi final test | Selesai; test digunakan untuk evaluasi akhir, bukan pemilihan konfigurasi. |
 
-Hossain, M. M., Nayan, N. M., & Kashem, M. A. (2026). “A comprehensive maternal health risk prediction dataset from IoT-enabled medical cyber-physical systems in developing countries: supporting machine learning and deep learning applications for clinical decision support.” *BMC Medical Informatics and Decision Making*, 26, 79. [https://doi.org/10.1186/s12911-026-03343-1](https://doi.org/10.1186/s12911-026-03343-1)
+Evaluasi akhir membandingkan 13 konfigurasi pada 1.212 observasi test: S1, S2, lima seed S3, dan enam baseline yang dipilih menggunakan validation. Seed 42 untuk S3 dipilih berdasarkan validation, bukan test. Ringkasan metrik lengkap, metrik per kelas, confusion matrix, diagnostik, dan interval kepercayaan tersimpan pada laporan serta tabel Checkpoint 9.
 
-Dataset Mendeley adalah sumber datanya; artikel tahun 2026 merupakan artikel ilmiah pendamping yang mendeskripsikan dataset dan konteks penelitian. Cantumkan atribusi dan DOI dataset saat menggunakan data. Lisensi dataset tidak otomatis berlaku untuk materi artikel atau kode proyek.
+| Konfigurasi | Accuracy test | Macro-F1 test | Ordinal MAE test | QWK test |
+|---|---:|---:|---:|---:|
+| Mamdani S1 — baseline empiris | 0,4018 | 0,3279 | 0,6551 | 0,3134 |
+| Mamdani S2 — inisialisasi FCM | 0,5223 | 0,4947 | 0,6114 | 0,3741 |
+| Mamdani S3 — seed 42 terpilih via validation | 0,7030 | 0,6945 | 0,3482 | 0,6636 |
+| S3 — mean lima seed (SD Macro-F1 0,0180) | 0,6924 | 0,6818 | 0,3655 | 0,6449 |
+| Random Forest — delapan fitur | 0,9868 | 0,9868 | 0,0182 | 0,9787 |
 
-### Data lokal
+Metrik lengkap untuk seluruh konfigurasi terdapat di [checkpoint_9_final_evaluation.md](docs/checkpoints/checkpoint_9_final_evaluation.md) dan [checkpoint_9_final_metrics.csv](outputs/tables/checkpoint_9_final_metrics.csv). Performa sangat tinggi pada baseline delapan fitur adalah hasil prediksi terhadap label dalam dataset pada split ini; hasil tersebut tidak dengan sendirinya membuktikan validitas klinis atau generalisasi ke populasi lain.
 
-CSV tidak disimpan dalam repository. Tempatkan data secara lokal dalam struktur berikut:
+## Metode penelitian
 
-~~~text
-dataset/
-├── raw/
-│   └── Mathernal_Risk.csv
-└── processed/
-    ├── maternal_risk_clean.csv
-    └── splits/
-        ├── train_fit.csv
-        ├── val.csv
-        └── test.csv
-~~~
+### Data dan pembagian
 
-Nama Mathernal_Risk.csv mengikuti ejaan file sumber yang tersedia di proyek.
+Dataset mentah diaudit berisi 6.103 baris dan 11 kolom: delapan fitur klinis, target Status, serta Patient ID dan Name. Cleaning mengikuti kriteria yang disetujui:
 
-Dataset mentah yang diaudit berisi **6.103 baris dan 11 kolom**: delapan fitur klinis, target Status, serta kolom identitas Patient ID dan Name. Setelah cleaning yang disetujui, hasil berisi **6.058 baris dan 9 kolom**. Kolom identitas tidak disertakan dalam data pemodelan.
+- Age > 100 tahun;
+- Body Temperature < 95 °F atau > 105 °F;
+- Diastolic Blood Pressure < 50 mmHg.
 
-Delapan fitur yang digunakan:
+Sebanyak 45 baris unik dikeluarkan: satu memenuhi kriteria usia, 43 kriteria suhu, dan satu kriteria tekanan diastolik. CSV mentah tidak diubah. Patient ID dan Name tidak disertakan dalam data pemodelan. Dataset bersih berisi 6.058 baris dan sembilan kolom; distribusi targetnya High Risk 2.016, Mid Risk 2.043, dan Low Risk 1.999.
+
+Pembagian berurutan menyisihkan test terlebih dahulu, kemudian validation dari sisa data. Seed 42 dan stratifikasi target digunakan; profil yang memiliki nilai persis sama pada delapan fitur ditempatkan dalam partisi yang sama.
+
+| Partisi | Baris | Proporsi aktual |
+|---|---:|---:|
+| train_fit | 3.877 | 64,00% |
+| validation (val) | 969 | 16,00% |
+| test | 1.212 | 20,01% |
+
+Pengelompokan profil fitur identik bukan pengelompokan pasien. CSV tidak menyediakan timestamp atau session ID yang memungkinkan pengukuran berulang dari pasien yang sama diverifikasi secara independen.
+
+### Fitur dan target
+
+Delapan fitur numerik adalah:
 
 1. Age
-2. Body Temperature(F) — terdapat spasi di akhir nama kolom aktual
+2. Body Temperature(F) — nama kolom sumber memiliki spasi di akhir
 3. Heart rate(bpm)
 4. Systolic Blood Pressure(mm Hg)
 5. Diastolic Blood Pressure(mm Hg)
@@ -59,152 +84,193 @@ Delapan fitur yang digunakan:
 7. Blood Glucose(HbA1c)
 8. Blood Glucose(Fasting hour-mg/dl)
 
-Target adalah Status dengan kategori low risk, mid risk, dan high risk. Nilai dua fitur glukosa dipertahankan seperti sumber. Satuan atau definisinya belum cukup terverifikasi untuk konversi atau penerapan ambang klinis.
+Target adalah Status dengan kategori low risk, mid risk, dan high risk. Untuk Mamdani digunakan empat fitur: Diastolic Blood Pressure, Heart Rate, Age, dan BMI. Seluruh delapan fitur digunakan pada FCM multivariat dan baseline delapan fitur.
 
-### Cleaning dan pembagian data
+### Analisis, clustering, dan inferensi
 
-Cleaning mengikuti kriteria yang disepakati:
+- **EDA dan seleksi fitur:** statistik deskriptif, visualisasi distribusi, korelasi, flag Tukey, Kruskal–Wallis, koreksi Holm, rank epsilon-squared, serta asosiasi Spearman terhadap target ordinal dihitung dengan train_fit. Asosiasi dengan Status tidak ditafsirkan sebagai hubungan sebab-akibat.
+- **FCM multivariat dan clusterability:** eksperimen FCM membandingkan konfigurasi scaler dan inisialisasi. Analisis clusterability membandingkan empat scaler, k=2–6, dan lima seed pada delapan fitur. Tidak ada scaler multivariat yang ditetapkan sebagai pemenang universal. Sanity check terpisah menggunakan data sintetis tiga kelompok.
+- **Feature-wise FCM:** FCM dijalankan independen pada masing-masing empat fitur Mamdani, dengan c=3, m=2, toleransi 1e-5, maksimum 1.000 iterasi, dan lima seed (11, 21, 42, 73, 101). Median pusat dan sigma antar-seed digunakan sebagai parameter representatif S2. Sigma dihitung dengan weighted standard deviation.
+- **Fungsi keanggotaan dan Mamdani:** setiap fitur memiliki Gaussian Low, Medium, High. Sembilan generalized rules G-L1 sampai G-H3 digunakan dengan OR=max, AND=min, implication=min, aggregation=max, dan defuzzifikasi centroid. Output memakai universe 0–100; Low Risk trapezoid (0, 0, 20, 50), Mid Risk triangle (20, 50, 80), dan High Risk trapezoid (50, 80, 100, 100). Skor <35 dipetakan ke Low Risk, 35–<65 ke Mid Risk, dan ≥65 ke High Risk.
+- **Skenario Mamdani:** S1 adalah inisialisasi empiris berbasis kuantil train_fit, bukan ambang klinis. S2 memakai parameter FCM representatif tanpa perubahan. S3 memakai parameter hasil FCM yang dioptimalkan PSO.
+- **PSO:** 24 parameter pusat dan sigma dioptimalkan dengan fitness komposit pada train_fit, alpha=0,5, w=0,7298, c1=c2=1,49618, swarm 30 partikel, maksimum 100 iterasi, dan lima seed. Validation tidak memengaruhi fitness atau pembaruan swarm. Setelah optimasi selesai, seed 42 dipilih menggunakan Macro-F1 validation dengan Ordinal MAE sebagai tie-breaker.
+- **Baseline:** Logistic Regression, Decision Tree, dan Random Forest dibandingkan pada cakupan empat serta delapan fitur. StandardScaler berada di dalam Pipeline Logistic Regression dan hanya di-fit pada train_fit; model tree tidak diskalakan. Pemilihan konfigurasi memakai validation secara terbatas dan reproducible.
+- **Evaluasi akhir:** 13 konfigurasi yang telah dibekukan dievaluasi pada test. Metrik mencakup Accuracy, Macro-F1, precision dan recall per kelas, confusion matrix, Ordinal MAE, QWK, serta bootstrap confidence interval 95% dengan 2.000 replikasi. Test tidak digunakan untuk pemilihan model, fitur, seed, scaler, atau threshold.
 
-- Age > 100 tahun;
-- suhu tubuh di luar 95–105 °F;
-- diastolic blood pressure < 50 mmHg.
+## Dataset dan sumber
 
-Sebanyak 45 baris unik dikeluarkan: satu berdasarkan usia, 43 berdasarkan suhu, dan satu berdasarkan diastolik. CSV mentah tidak diubah. Profil fitur identik tidak menjadi alasan penghapusan.
+### Dataset
 
-Pembagian data yang telah diverifikasi:
+Hossain, M. M. (2025). *Maternal health risk data* (Version 1). Mendeley Data. [https://doi.org/10.17632/ckhgtgdg4f.1](https://doi.org/10.17632/ckhgtgdg4f.1)
 
-| Partisi | Jumlah baris | Persentase aktual |
-|---|---:|---:|
-| train_fit | 3.877 | 64,00% |
-| val | 969 | 16,00% |
-| test | 1.212 | 20,01% |
+Halaman dataset mencantumkan lisensi Creative Commons Attribution 4.0 International (CC BY 4.0). Unduh file dataset dari [Mendeley Data](https://data.mendeley.com/datasets/ckhgtgdg4f/1) secara terpisah; CSV tidak disimpan di repository.
 
-Split memakai seed 42, stratifikasi target, dan memastikan profil delapan fitur yang identik berada pada partisi yang sama. Pengelompokan profil identik **bukan** pengelompokan pasien. CSV tidak menyediakan timestamp atau session ID untuk memeriksa independensi pasien secara mandiri; kemungkinan pengukuran pasien berulang tetap menjadi keterbatasan.
+### Artikel ilmiah pendamping
 
-## Privasi dan penggunaan data
+Hossain, M. M., Nayan, N. M., & Kashem, M. A. (2026). “A comprehensive maternal health risk prediction dataset from IoT-enabled medical cyber-physical systems in developing countries: supporting machine learning and deep learning applications for clinical decision support.” *BMC Medical Informatics and Decision Making*, 26, 79. [https://doi.org/10.1186/s12911-026-03343-1](https://doi.org/10.1186/s12911-026-03343-1)
 
-Data maternal adalah data klinis tingkat individu. Karena itu:
+Mendeley Data adalah sumber dataset; artikel 2026 adalah artikel ilmiah pendamping yang menjelaskan dataset dan konteks penelitian. Cantumkan atribusi dataset saat digunakan. Lisensi dataset tidak otomatis berlaku pada artikel atau kode proyek.
 
-- Jangan commit atau mengunggah CSV mentah, cleaned, split, atau membership per observasi ke repository publik.
-- Jangan menampilkan identitas pasien di notebook, log, grafik, laporan, atau artefak.
-- Repository merujuk dataset lewat DOI, bukan menyimpan salinan CSV.
-- File .gitignore mengecualikan dataset/raw/, dataset/processed/, environment lokal, dan membership per observasi.
-- .gitignore tidak mengeluarkan file yang sudah telanjur dilacak atau staged. Periksa status Git sebelum commit.
+## Menjalankan proyek setelah clone
 
-## Status checkpoint
+Instruksi berikut untuk macOS/Linux dan dijalankan dari root repository. Dataset perlu diunduh terpisah karena tidak ikut di-clone.
 
-| Tahap | Artefak utama | Status ringkas |
-|---|---|---|
-| 1 — Audit, cleaning, splitting | src/preprocessing.py, src/splitting.py, docs/checkpoints/checkpoint_1_*.md | Selesai dan diverifikasi. |
-| 2 — EDA | notebooks/02_eda.ipynb, laporan dan artefak EDA | Selesai menggunakan train_fit. |
-| 3 — Preprocessing dan feature selection | notebooks/03_preprocessing_feature_selection.ipynb, laporan Checkpoint 3 | Analisis tersedia; pilihan fitur Mamdani belum final. |
-| 4 — FCM | notebooks/04_fuzzy_c_means.ipynb, artefak checkpoint_4_* | Perbandingan baseline tersedia. Degenerasi pada beberapa scaler dan dominasi suhu pada RobustScaler (25,75) menjadi perhatian. Scaler final belum dipilih. |
-| 4b — Sensitivitas FCM | notebooks/04b_fcm_sensitivity_analysis.ipynb, artefak checkpoint_4b_* | Notebook dan artefak eksperimen tersedia. Dokumen Markdown pendamping masih berisi rancangan awal dan perlu diselaraskan dengan hasil aktual. |
-| 4c — Sanity check FCM | notebooks/04c_fcm_sanity_check.ipynb, outputs/sanity_check/ | Uji sintetis tiga cluster dijalankan; kedua metode memperoleh ARI 1 pada lima seed. |
-| 4d — Clusterability | notebooks/04d_clusterability_analysis.ipynb, laporan dan artefak checkpoint_4d_* | Selesai. Empat scaler dan k=2–6 dibandingkan dengan K-Means pada train_fit. Tidak ada scaler pemenang. RobustScaler (25,75) menunjukkan kontribusi suhu sekitar 90,8% terhadap varians scaled dan distribusi cluster k=3 tidak seimbang. |
-| Mamdani dan PSO | Direncanakan dalam brief proyek | Belum menjadi hasil final pada workspace saat ini. |
-| Evaluasi akhir pada test | Direncanakan setelah keputusan model dikunci | Test dipertahankan untuk evaluasi akhir. |
-| GUI bonus | Streamlit sesuai brief | Belum dikerjakan. |
+### 1. Clone repository
 
-Status di atas merangkum artefak yang tersedia. Dokumen checkpoint merupakan sumber rinci untuk metode, angka, keputusan, dan batasan masing-masing tahap.
+Ganti URL placeholder dengan URL repository proyek:
+
+~~~bash
+git clone <URL_REPOSITORY>
+cd <NAMA_FOLDER_REPOSITORY>
+~~~
+
+### 2. Unduh dan tempatkan dataset mentah
+
+Unduh dataset dari [Mendeley Data](https://data.mendeley.com/datasets/ckhgtgdg4f/1), ekstrak bila perlu, lalu buat folder dan salin CSV ke lokasi yang diharapkan notebook:
+
+~~~bash
+mkdir -p dataset/raw
+cp /lokasi/unduhan/Mathernal_Risk.csv dataset/raw/Mathernal_Risk.csv
+~~~
+
+Gunakan nama file persis **Mathernal_Risk.csv** (ejaan Mathernal mengikuti berkas sumber). Sebelum lanjut, pastikan file ada:
+
+~~~bash
+ls -l dataset/raw/Mathernal_Risk.csv
+~~~
+
+Jika file hasil unduhan memiliki nama lain, salin/ubah nama salinannya menjadi nama di atas. Jangan menimpa atau mengedit berkas sumber asli tanpa menyimpan salinan.
+
+### 3. Buat environment dan pasang dependensi
+
+~~~bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pip install jupyterlab ipykernel
+~~~
+
+requirements.txt memuat dependensi analisis dan pemodelan, termasuk NumPy, pandas, Matplotlib, Seaborn, SciPy, scikit-learn, PyYAML, dan scikit-fuzzy. JupyterLab dan ipykernel dipasang terpisah untuk menjalankan notebook.
+
+### 4. Daftarkan dan pilih kernel proyek
+
+~~~bash
+python -m ipykernel install --user \
+  --name maternal-risk \
+  --display-name "Python (.venv - Maternal Risk)"
+~~~
+
+Jalankan JupyterLab dari root repository:
+
+~~~bash
+jupyter lab notebooks/maternal_health_risk_full_pipeline.ipynb
+~~~
+
+Di notebook, pilih kernel **Python (.venv - Maternal Risk)**. Pastikan kernel menggunakan environment .venv proyek.
+
+### 5. Jalankan seluruh alur
+
+Buka notebooks/maternal_health_risk_full_pipeline.ipynb, pilih **Kernel → Restart Kernel and Run All Cells** (atau **Run All**), lalu tunggu semua cell selesai. Notebook akan mencari root repository melalui keberadaan dataset/raw/Mathernal_Risk.csv, memproses data, menjalankan tahapan eksperimen, dan melakukan evaluasi final pada test di bagian akhir.
+
+Full pipeline menjalankan evaluasi test. Karena itu, jalankan hanya jika konfigurasi dan keputusan penelitian memang sudah siap untuk evaluasi final. Notebook menggunakan direktori kerja sementara untuk hasil prosesnya agar artefak checkpoint di repository tidak tertimpa. Output tabel dan grafik ditampilkan/disimpan dalam ruang kerja sementara; file CSV sumber tetap dibaca saja.
+
+### 6. (Opsional) Buat split untuk notebook tahap demi tahap
+
+Jika ingin menjalankan notebook checkpoint secara terpisah, buat data bersih dan split terlebih dahulu:
+
+~~~bash
+python src/preprocessing.py
+python src/splitting.py --seed 42
+~~~
+
+Skrip menghasilkan dataset/processed/maternal_risk_clean.csv dan partisi train_fit.csv, val.csv, serta test.csv di dataset/processed/splits/. Selanjutnya jalankan notebook sesuai urutan metodologi: 02_eda, 03_preprocessing_feature_selection, 04_fuzzy_c_means, 04b–04d, 05, 06, 07, 08, 09_evaluation_preparation, lalu 09_final_evaluation. Beberapa notebook checkpoint membaca artefak dari tahap sebelumnya; jalur ini bukan pengganti full pipeline notebook yang mandiri.
+
+Folder dataset/raw/ dan dataset/processed/ masuk .gitignore. Folder dataset/processed/ akan dibuat oleh skrip preprocessing dan tidak perlu diunduh.
 
 ## Struktur repository
 
 ~~~text
 .
+├── README.md
 ├── agent_brief.md
 ├── requirements.txt
-├── src/
-│   ├── eda.py
-│   ├── preprocessing.py
-│   └── splitting.py
+├── configs/
+│   └── rules.yaml
+├── dataset/                         # lokal; CSV tidak dilacak Git
+│   ├── raw/
+│   └── processed/
+├── docs/
+│   ├── DECISIONS.md
+│   └── checkpoints/                 # laporan tahap 1–9
 ├── notebooks/
 │   ├── 02_eda.ipynb
 │   ├── 03_preprocessing_feature_selection.ipynb
 │   ├── 04_fuzzy_c_means.ipynb
 │   ├── 04b_fcm_sensitivity_analysis.ipynb
 │   ├── 04c_fcm_sanity_check.ipynb
-│   └── 04d_clusterability_analysis.ipynb
-├── docs/
-│   ├── DECISIONS.md
-│   └── checkpoints/
+│   ├── 04d_clusterability_analysis.ipynb
+│   ├── 05_featurewise_fcm_initialization.ipynb
+│   ├── 06_gaussian_mf_coverage_audit.ipynb
+│   ├── 07_mamdani_inference.ipynb
+│   ├── 08_pso_optimization.ipynb
+│   ├── 09_evaluation_preparation.ipynb
+│   ├── 09_final_evaluation.ipynb
+│   └── maternal_health_risk_full_pipeline.ipynb
 ├── outputs/
 │   ├── figures/
 │   ├── tables/
 │   └── sanity_check/
-└── dataset/
-    ├── raw/          # lokal, diabaikan Git
-    └── processed/    # lokal, diabaikan Git
+├── src/
+│   ├── checkpoint9_final_evaluation.py
+│   ├── checkpoint9_preparation.py
+│   ├── eda.py
+│   ├── mamdani.py
+│   ├── preprocessing.py
+│   ├── pso.py
+│   └── splitting.py
+└── tests/
 ~~~
 
-Tabel pada outputs/tables dan gambar pada outputs/figures berisi hasil analisis yang disimpan. Membership per observasi dikecualikan dari Git.
+## Privasi dan batasan interpretasi
 
-## Persiapan environment
-
-Contoh untuk macOS/Linux dari root repository:
-
-~~~bash
-python3 -m venv .venv
-.venv/bin/python -m pip install --upgrade pip
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m pip install jupyter ipykernel
-.venv/bin/python -m ipykernel install --user \
-  --name maternal-risk \
-  --display-name "Python (.venv - Maternal Risk)"
-.venv/bin/jupyter lab notebooks
-~~~
-
-requirements.txt mematok dependensi analisis seperti NumPy, pandas, Matplotlib, Seaborn, scikit-learn, SciPy, dan scikit-fuzzy. Jupyter dan ipykernel dipasang terpisah untuk menjalankan notebook.
-
-Pilih kernel **Python (.venv - Maternal Risk)** di notebook.
-
-## Menjalankan preprocessing
-
-Setelah CSV sumber tersedia secara lokal:
-
-~~~bash
-.venv/bin/python src/preprocessing.py
-.venv/bin/python src/splitting.py --seed 42
-~~~
-
-Hasil ditulis ke dataset/processed/, yang memang dikecualikan dari Git. Pastikan data lokal tersedia sebelum menjalankan notebook yang bergantung padanya.
-
-Jalankan notebook analisis satu per satu sesuai urutan checkpoint. Jangan gunakan test.csv untuk memilih fitur, scaler, atau konfigurasi model; test hanya digunakan untuk evaluasi akhir setelah keputusan model dikunci.
-
-## Luaran tugas dan tahap yang belum selesai
-
-Dokumen tugas resmi meminta laporan penelitian, implementasi Python, dan pembahasan metode. Ringkasan luaran yang masih perlu dijaga saat proyek diteruskan:
-
-- Laporan akhir PDF disusun oleh mahasiswa dengan teori fuzzy Mamdani, FCM, dan PSO; sekurang-kurangnya tiga referensi ilmiah yang relevan; metodologi, rumus, hasil, interpretasi, kelebihan, keterbatasan, dan kesimpulan.
-- Sistem akhir perlu menjelaskan input, fungsi keanggotaan, rule base, operator inferensi, defuzzifikasi, dan pemetaan skor ke kategori.
-- Evaluasi akhir memakai test hanya setelah keputusan fitur, scaler, dan konfigurasi dikunci menggunakan train-fit dan validation.
-- Notebook/kode dan tautan repository atau Colab menjadi bagian luaran implementasi.
-- GUI Streamlit merupakan bonus pada brief, bukan tahap yang sudah selesai.
-
-Status ini bukan klaim bahwa seluruh luaran akhir sudah terpenuhi. Mamdani, optimasi PSO, evaluasi akhir pada test, laporan PDF, dan GUI belum selesai di workspace saat ini.
-
-## Peta dokumentasi checkpoint
-
-- [Audit dataset mentah](docs/checkpoints/checkpoint_1_dataset_audit.md)
-- [Verifikasi cleaning](docs/checkpoints/checkpoint_1_cleaning_verification.md)
-- [Verifikasi splitting](docs/checkpoints/checkpoint_1_split_verification.md)
-- [Laporan EDA](docs/checkpoints/checkpoint_2_eda.md)
-- [Review komprehensif EDA](docs/checkpoints/checkpoint_2_eda_comprehensive_review.md)
-- [Preprocessing dan feature selection](docs/checkpoints/checkpoint_3_preprocessing_feature_selection.md)
-- [Rancangan sensitivitas FCM](docs/checkpoints/checkpoint_4b_fcm_sensitivity_analysis.md)
-- [Analisis clusterability](docs/checkpoints/checkpoint_4d_clusterability_analysis.md)
+- Jangan commit atau mengunggah CSV mentah, cleaned, split, atau data membership per observasi ke repository publik. Repository merujuk dataset lewat DOI.
+- Jangan menampilkan Patient ID, Name, atau informasi identitas dalam log, notebook, grafik, laporan, maupun artefak.
+- Hanya hasil agregat evaluasi yang disimpan; prediksi test per observasi tidak disimpan sebagai tabel.
+- .gitignore mengecualikan dataset lokal, environment, dan beberapa artefak membership. Periksa git status sebelum commit; .gitignore tidak mengeluarkan file yang sudah terlanjur dilacak.
+- Label Status merupakan kategori risiko pada dataset, bukan luaran klinis independen. Performa model tidak membuktikan sebab-akibat, validitas klinis, atau generalisasi ke populasi lain.
+- Artikel membahas pengukuran sensor berkala sekaligus karakter cross-sectional dataset. Karena CSV tidak memiliki timestamp/session ID untuk mengidentifikasi subjek berulang, independensi pasien tidak dapat diverifikasi secara mandiri.
+- Definisi/satuan HbA1c dan fasting glucose belum cukup jelas untuk konversi atau penggunaan ambang klinis. Waktu pengukuran BMI juga tidak tersedia.
+- Hasil berasal dari satu pembagian data; seed S3 dipilih melalui validation. Bootstrap CI merangkum ketidakpastian sampel test, tetapi tidak mengatasi seluruh keterbatasan dataset.
 
 ## Dokumentasi dan artefak
 
-- docs/DECISIONS.md mencatat keputusan metodologis dan batasannya.
-- docs/checkpoints/ berisi audit dan laporan per tahap.
-- outputs/tables/ menyimpan tabel hasil.
-- outputs/figures/ menyimpan visualisasi.
-- outputs/sanity_check/ menyimpan hasil pengujian implementasi FCM dengan data sintetis.
-- agent_brief.md merinci metodologi teknis, privasi, pencegahan leakage, tahapan, dan luaran tugas.
+- [Log keputusan metodologis](docs/DECISIONS.md)
+- [Audit dataset mentah](docs/checkpoints/checkpoint_1_dataset_audit.md)
+- [Verifikasi cleaning](docs/checkpoints/checkpoint_1_cleaning_verification.md)
+- [Verifikasi split](docs/checkpoints/checkpoint_1_split_verification.md)
+- [Laporan EDA](docs/checkpoints/checkpoint_2_eda.md)
+- [Review komprehensif EDA](docs/checkpoints/checkpoint_2_eda_comprehensive_review.md)
+- [Analisis preprocessing dan feature selection](docs/checkpoints/checkpoint_3_preprocessing_feature_selection.md)
+- [Sensitivitas inisialisasi FCM](docs/checkpoints/checkpoint_4b_fcm_sensitivity_analysis.md)
+- [Analisis clusterability](docs/checkpoints/checkpoint_4d_clusterability_analysis.md)
+- [Feature-wise FCM](docs/checkpoints/checkpoint_5_featurewise_fcm_initialization.md)
+- [Audit coverage Gaussian](docs/checkpoints/checkpoint_6_gaussian_mf_coverage_audit.md)
+- [Implementasi Mamdani](docs/checkpoints/checkpoint_7_mamdani_inference.md)
+- [Optimasi PSO](docs/checkpoints/checkpoint_8_pso_optimization.md)
+- [Persiapan evaluasi](docs/checkpoints/checkpoint_9_evaluation_preparation.md)
+- [Evaluasi final](docs/checkpoints/checkpoint_9_final_evaluation.md)
 
-Dokumen tugas resmi disimpan secara lokal dan tidak disertakan dalam repository. File agent_brief.md menjadi acuan teknis proyek yang tersedia di repository, sedangkan README ini berfungsi sebagai panduan orientasi proyek.
+Tabel hasil disimpan di outputs/tables/ dan grafik di outputs/figures/. Notebook sanity check menggunakan data sintetis saja. CSV dataset lokal dan file tugas resmi tidak disertakan di repository.
 
-## Lisensi dan atribusi
+## Luaran akademik
 
-Kode dan dokumen buatan proyek belum memiliki berkas lisensi repository tersendiri. Jangan menganggap lisensi dataset otomatis berlaku untuk kode proyek. Untuk penggunaan dataset, ikuti lisensi CC BY 4.0 pada [halaman Mendeley Data](https://data.mendeley.com/datasets/ckhgtgdg4f/1), cantumkan atribusi, dan jangan memasukkan data klinis per baris ke repository publik.
+Checkpoint implementasi hingga evaluasi final tersedia. Laporan penelitian akhir dalam format PDF perlu disiapkan terpisah bila diminta sebagai luaran mata kuliah. GUI Streamlit disebut sebagai bonus pada brief dan belum termasuk implementasi proyek ini.
+
+## Sitasi dan atribusi
+
+Dataset: Hossain, M. M. (2025). *Maternal health risk data* (Version 1). Mendeley Data. https://doi.org/10.17632/ckhgtgdg4f.1
+
+Artikel pendamping: Hossain, M. M., Nayan, N. M., & Kashem, M. A. (2026). “A comprehensive maternal health risk prediction dataset from IoT-enabled medical cyber-physical systems in developing countries: supporting machine learning and deep learning applications for clinical decision support.” *BMC Medical Informatics and Decision Making*, 26, 79. https://doi.org/10.1186/s12911-026-03343-1
+
+Lisensi CC BY 4.0 pada halaman Mendeley berlaku untuk dataset sesuai keterangan sumbernya; lisensi itu tidak otomatis mencakup artikel atau kode proyek. Kode dan dokumen buatan proyek belum memiliki lisensi repository tersendiri.
