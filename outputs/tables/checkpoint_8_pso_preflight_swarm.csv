@@ -1,0 +1,6 @@
+seed,swarm_size,local_particles_feasible,global_particles_feasible,total_particles_feasible,local_rejection_proposals,global_rejection_proposals,all_particles_feasible,exact_s2_particle_included
+11,30,20,10,30,10571,13,True,False
+21,30,20,10,30,6882,18,True,False
+42,30,20,10,30,8046,14,True,False
+73,30,20,10,30,8066,17,True,False
+101,30,20,10,30,7434,14,True,False

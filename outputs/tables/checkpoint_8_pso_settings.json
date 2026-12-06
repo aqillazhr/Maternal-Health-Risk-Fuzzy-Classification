@@ -1,0 +1,29 @@
+{
+  "swarm_size": 30,
+  "max_iterations": 100,
+  "seeds": [
+    11,
+    21,
+    42,
+    73,
+    101
+  ],
+  "inertia_w": 0.7298,
+  "c1": 1.49618,
+  "c2": 1.49618,
+  "alpha": 0.5,
+  "local_particles": 20,
+  "global_particles": 10,
+  "local_noise_sd_fraction_of_feature_range": 0.05,
+  "sigma_bounds_fraction": [
+    0.05,
+    0.5
+  ],
+  "center_minimum_separation": {
+    "Diastolic Blood Pressure(mm Hg)": 1.0,
+    "Heart rate(bpm)": 1.0,
+    "Age": 1.0,
+    "BMI(kg/m 2)": 0.05
+  },
+  "validation_protocol": "only after all five PSO runs; Macro-F1 max, ordinal MAE min tie-break"
+}

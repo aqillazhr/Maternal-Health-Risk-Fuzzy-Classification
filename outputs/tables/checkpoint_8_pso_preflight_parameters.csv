@@ -1,0 +1,13 @@
+feature,term,s2_center_original,center_lower_bound,center_upper_bound,center_in_bounds,minimum_center_separation,s2_sigma_original,sigma_lower_bound_5pct,sigma_upper_bound_50pct,sigma_in_bounds,center_resolution_note
+Diastolic Blood Pressure(mm Hg),Low,80.35102502180588,57.0,125.0,True,1.0,3.440658086072141,3.4000000000000004,34.0,True,1 mmHg
+Diastolic Blood Pressure(mm Hg),Medium,87.28180084909991,57.0,125.0,True,1.0,2.8722984986980262,3.4000000000000004,34.0,False,1 mmHg
+Diastolic Blood Pressure(mm Hg),High,97.4351059080607,57.0,125.0,True,1.0,3.8663086852656936,3.4000000000000004,34.0,True,1 mmHg
+Heart rate(bpm),Low,69.4813734119372,45.0,150.0,True,1.0,7.626049801152934,5.25,52.5,True,1 bpm
+Heart rate(bpm),Medium,86.4121866761581,45.0,150.0,True,1.0,7.149601930193278,5.25,52.5,True,1 bpm
+Heart rate(bpm),High,133.1855278191852,45.0,150.0,True,1.0,10.625085893953067,5.25,52.5,True,1 bpm
+Age,Low,21.528721244852086,15.0,46.0,True,1.0,1.6836777398100375,1.55,15.5,True,1 tahun
+Age,Medium,27.783180121640946,15.0,46.0,True,1.0,2.094982874271755,1.55,15.5,True,1 tahun
+Age,High,34.795842431780784,15.0,46.0,True,1.0,2.980294766451447,1.55,15.5,True,1 tahun
+BMI(kg/m 2),Low,19.17846694416837,15.6,27.9,True,0.05,0.6860231664197631,0.615,6.1499999999999995,True,"0,05 kg/m² (granularitas teramati)"
+BMI(kg/m 2),Medium,21.682843487128537,15.6,27.9,True,0.05,0.7548112359919285,0.615,6.1499999999999995,True,"0,05 kg/m² (granularitas teramati)"
+BMI(kg/m 2),High,24.19360047230668,15.6,27.9,True,0.05,0.8467656495198775,0.615,6.1499999999999995,True,"0,05 kg/m² (granularitas teramati)"
