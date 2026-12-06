@@ -17,5 +17,6 @@ scikit-fuzzy==0.5.0
 scikit-learn==1.9.1
 scipy==1.18.1
 seaborn==0.13.2
+streamlit==1.68.0
 threadpoolctl==3.8.0
 tzdata==2026.6

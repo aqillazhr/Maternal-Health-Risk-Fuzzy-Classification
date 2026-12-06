@@ -11,6 +11,7 @@ Sistem menghasilkan skor ordinal Mamdani 0–100 yang dipetakan ke Low Risk, Mid
 - [Dataset dan sumber](#dataset-dan-sumber)
 - [Menjalankan proyek setelah clone](#menjalankan-proyek-setelah-clone)
 - [Menjalankan tahap secara terpisah](#menjalankan-tahap-secara-terpisah)
+- [Menjalankan aplikasi GUI](#menjalankan-aplikasi-gui)
 - [Struktur repository](#struktur-repository)
 - [Privasi dan batasan interpretasi](#privasi-dan-batasan-interpretasi)
 - [Dokumentasi dan artefak](#dokumentasi-dan-artefak)
@@ -21,6 +22,7 @@ Sistem menghasilkan skor ordinal Mamdani 0–100 yang dipetakan ke Low Risk, Mid
 Tahapan analisis dan pemodelan hingga evaluasi akhir pada test telah selesai. Notebook utama yang menyatukan alur penelitian adalah:
 
 - [Full pipeline notebook](notebooks/maternal_health_risk_full_pipeline.ipynb)
+- [Aplikasi Streamlit](app.py)
 
 Notebook ini memuat ulang proses dari CSV mentah hingga evaluasi akhir, menggunakan ruang kerja sementara agar artefak checkpoint yang ada di repository tidak tertimpa. Notebook per tahap juga tersedia untuk memeriksa metode dan hasil secara terpisah.
 
@@ -151,7 +153,7 @@ python -m pip install -r requirements.txt
 python -m pip install jupyterlab ipykernel
 ~~~
 
-requirements.txt memuat dependensi analisis dan pemodelan, termasuk NumPy, pandas, Matplotlib, Seaborn, SciPy, scikit-learn, PyYAML, dan scikit-fuzzy. JupyterLab dan ipykernel dipasang terpisah untuk menjalankan notebook.
+requirements.txt memuat dependensi analisis, pemodelan, dan aplikasi, termasuk NumPy, pandas, Matplotlib, Seaborn, SciPy, scikit-learn, PyYAML, scikit-fuzzy, dan Streamlit. JupyterLab dan ipykernel dipasang terpisah untuk menjalankan notebook.
 
 ### 4. Daftarkan dan pilih kernel proyek
 
@@ -188,12 +190,23 @@ Skrip menghasilkan dataset/processed/maternal_risk_clean.csv dan partisi train_f
 
 Folder dataset/raw/ dan dataset/processed/ masuk .gitignore. Folder dataset/processed/ akan dibuat oleh skrip preprocessing dan tidak perlu diunduh.
 
+## Menjalankan aplikasi GUI
+
+Setelah dependensi terpasang dan virtual environment aktif, jalankan aplikasi dari root repository:
+
+~~~bash
+streamlit run app.py
+~~~
+
+Aplikasi memakai parameter Gaussian S3 seed 42 yang tersimpan, rule base final, dan rentang input train_fit yang tersimpan pada artefak parameter PSO. Aplikasi tidak membaca CSV mentah, train_fit, validation, atau test; tidak menjalankan training/optimasi; tidak mengirim input ke layanan eksternal; dan tidak menyimpan input pengguna. Input di luar rentang train_fit ditandai, tetapi tetap diproses apa adanya.
+
 ## Struktur repository
 
 ~~~text
 .
 ├── README.md
 ├── agent_brief.md
+├── app.py
 ├── requirements.txt
 ├── configs/
 │   └── rules.yaml
@@ -265,7 +278,7 @@ Tabel hasil disimpan di outputs/tables/ dan grafik di outputs/figures/. Notebook
 
 ## Luaran akademik
 
-Checkpoint implementasi hingga evaluasi final tersedia. Laporan penelitian akhir dalam format PDF perlu disiapkan terpisah bila diminta sebagai luaran mata kuliah. GUI Streamlit disebut sebagai bonus pada brief dan belum termasuk implementasi proyek ini.
+Implementasi hingga evaluasi final dan demonstrasi GUI Streamlit tersedia. Aplikasi GUI adalah prototipe akademik, bukan alat klinis. Laporan penelitian akhir dalam format PDF perlu disiapkan terpisah bila diminta sebagai luaran mata kuliah.
 
 ## Sitasi dan atribusi
 
