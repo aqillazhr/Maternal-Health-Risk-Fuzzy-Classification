@@ -1,0 +1,249 @@
+{
+  "selection_metric": "validation_macro_f1_desc_then_ordinal_mae_asc_then_simplicity",
+  "feature_scopes": {
+    "mamdani_4_features": [
+      "Diastolic Blood Pressure(mm Hg)",
+      "Heart rate(bpm)",
+      "Age",
+      "BMI(kg/m 2)"
+    ],
+    "all_8_features": [
+      "Age",
+      "Body Temperature(F) ",
+      "Heart rate(bpm)",
+      "Systolic Blood Pressure(mm Hg)",
+      "Diastolic Blood Pressure(mm Hg)",
+      "BMI(kg/m 2)",
+      "Blood Glucose(HbA1c)",
+      "Blood Glucose(Fasting hour-mg/dl)"
+    ]
+  },
+  "baselines": [
+    {
+      "scope": "mamdani_4_features",
+      "model": "LogisticRegression",
+      "features": [
+        "Diastolic Blood Pressure(mm Hg)",
+        "Heart rate(bpm)",
+        "Age",
+        "BMI(kg/m 2)"
+      ],
+      "selected_candidate_id": "mamdani_4_features__LogisticRegression__00",
+      "hyperparameters": {
+        "C": 0.1,
+        "l1_ratio": 0.0,
+        "solver": "lbfgs",
+        "max_iter": 5000,
+        "class_weight": null
+      },
+      "selection_rule": "validation Macro-F1 descending; ordinal MAE ascending; simpler model tie-break",
+      "validation_metrics": {
+        "accuracy": 0.5242518059855521,
+        "macro_f1": 0.5170960330929653,
+        "ordinal_mae": 0.5923632610939112,
+        "qwk": 0.3782792321844759,
+        "precision_low": 0.5520581113801453,
+        "recall_low": 0.7125,
+        "precision_mid": 0.4676923076923077,
+        "recall_mid": 0.4648318042813456,
+        "precision_high": 0.5541125541125541,
+        "recall_high": 0.39751552795031053
+      }
+    },
+    {
+      "scope": "mamdani_4_features",
+      "model": "DecisionTree",
+      "features": [
+        "Diastolic Blood Pressure(mm Hg)",
+        "Heart rate(bpm)",
+        "Age",
+        "BMI(kg/m 2)"
+      ],
+      "selected_candidate_id": "mamdani_4_features__DecisionTree__10",
+      "hyperparameters": {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "criterion": "gini",
+        "random_state": 42
+      },
+      "selection_rule": "validation Macro-F1 descending; ordinal MAE ascending; simpler model tie-break",
+      "validation_metrics": {
+        "accuracy": 0.7636738906088751,
+        "macro_f1": 0.7635527272293924,
+        "ordinal_mae": 0.26418988648090813,
+        "qwk": 0.7547996865510824,
+        "precision_low": 0.811046511627907,
+        "recall_low": 0.871875,
+        "precision_mid": 0.6801152737752162,
+        "recall_mid": 0.7217125382262997,
+        "precision_high": 0.8093525179856115,
+        "recall_high": 0.6987577639751553
+      }
+    },
+    {
+      "scope": "mamdani_4_features",
+      "model": "RandomForest",
+      "features": [
+        "Diastolic Blood Pressure(mm Hg)",
+        "Heart rate(bpm)",
+        "Age",
+        "BMI(kg/m 2)"
+      ],
+      "selected_candidate_id": "mamdani_4_features__RandomForest__16",
+      "hyperparameters": {
+        "n_estimators": 300,
+        "max_features": "sqrt",
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "random_state": 42,
+        "n_jobs": -1
+      },
+      "selection_rule": "validation Macro-F1 descending; ordinal MAE ascending; simpler model tie-break",
+      "validation_metrics": {
+        "accuracy": 0.7863777089783281,
+        "macro_f1": 0.783417980151018,
+        "ordinal_mae": 0.24045407636738905,
+        "qwk": 0.7758348207871777,
+        "precision_low": 0.8421052631578947,
+        "recall_low": 0.95,
+        "precision_mid": 0.7147058823529412,
+        "recall_mid": 0.7431192660550459,
+        "precision_high": 0.8022388059701493,
+        "recall_high": 0.6677018633540373
+      }
+    },
+    {
+      "scope": "all_8_features",
+      "model": "LogisticRegression",
+      "features": [
+        "Age",
+        "Body Temperature(F) ",
+        "Heart rate(bpm)",
+        "Systolic Blood Pressure(mm Hg)",
+        "Diastolic Blood Pressure(mm Hg)",
+        "BMI(kg/m 2)",
+        "Blood Glucose(HbA1c)",
+        "Blood Glucose(Fasting hour-mg/dl)"
+      ],
+      "selected_candidate_id": "all_8_features__LogisticRegression__00",
+      "hyperparameters": {
+        "C": 0.1,
+        "l1_ratio": 0.0,
+        "solver": "lbfgs",
+        "max_iter": 5000,
+        "class_weight": null
+      },
+      "selection_rule": "validation Macro-F1 descending; ordinal MAE ascending; simpler model tie-break",
+      "validation_metrics": {
+        "accuracy": 0.6057791537667698,
+        "macro_f1": 0.6020418141548056,
+        "ordinal_mae": 0.48194014447884415,
+        "qwk": 0.49983267063341263,
+        "precision_low": 0.6311688311688312,
+        "recall_low": 0.759375,
+        "precision_mid": 0.5443786982248521,
+        "recall_mid": 0.5626911314984709,
+        "precision_high": 0.6504065040650406,
+        "recall_high": 0.4968944099378882
+      }
+    },
+    {
+      "scope": "all_8_features",
+      "model": "DecisionTree",
+      "features": [
+        "Age",
+        "Body Temperature(F) ",
+        "Heart rate(bpm)",
+        "Systolic Blood Pressure(mm Hg)",
+        "Diastolic Blood Pressure(mm Hg)",
+        "BMI(kg/m 2)",
+        "Blood Glucose(HbA1c)",
+        "Blood Glucose(Fasting hour-mg/dl)"
+      ],
+      "selected_candidate_id": "all_8_features__DecisionTree__10",
+      "hyperparameters": {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "criterion": "gini",
+        "random_state": 42
+      },
+      "selection_rule": "validation Macro-F1 descending; ordinal MAE ascending; simpler model tie-break",
+      "validation_metrics": {
+        "accuracy": 0.9752321981424149,
+        "macro_f1": 0.9752704078285473,
+        "ordinal_mae": 0.026831785345717233,
+        "qwk": 0.9764166250219041,
+        "precision_low": 0.9815384615384616,
+        "recall_low": 0.996875,
+        "precision_mid": 0.9498525073746312,
+        "recall_mid": 0.9847094801223242,
+        "precision_high": 0.9967213114754099,
+        "recall_high": 0.9440993788819876
+      }
+    },
+    {
+      "scope": "all_8_features",
+      "model": "RandomForest",
+      "features": [
+        "Age",
+        "Body Temperature(F) ",
+        "Heart rate(bpm)",
+        "Systolic Blood Pressure(mm Hg)",
+        "Diastolic Blood Pressure(mm Hg)",
+        "BMI(kg/m 2)",
+        "Blood Glucose(HbA1c)",
+        "Blood Glucose(Fasting hour-mg/dl)"
+      ],
+      "selected_candidate_id": "all_8_features__RandomForest__14",
+      "hyperparameters": {
+        "n_estimators": 300,
+        "max_features": "sqrt",
+        "max_depth": 10,
+        "min_samples_leaf": 1,
+        "random_state": 42,
+        "n_jobs": -1
+      },
+      "selection_rule": "validation Macro-F1 descending; ordinal MAE ascending; simpler model tie-break",
+      "validation_metrics": {
+        "accuracy": 0.9896800825593395,
+        "macro_f1": 0.9896840496041097,
+        "ordinal_mae": 0.01238390092879257,
+        "qwk": 0.9875004031087748,
+        "precision_low": 0.9876543209876543,
+        "recall_low": 1.0,
+        "precision_mid": 0.9818731117824774,
+        "recall_mid": 0.9938837920489296,
+        "precision_high": 1.0,
+        "recall_high": 0.9751552795031055
+      }
+    }
+  ],
+  "mamdani": {
+    "S1_empirical": {
+      "source": "train_fit empirical quantiles; see parameter CSV",
+      "optimized_by_pso": false
+    },
+    "S2_FCM_Checkpoint6": {
+      "source": "checkpoint_6_gaussian_parameters_representative.csv",
+      "modified": false
+    },
+    "S3_PSO_seeds": [
+      11,
+      21,
+      42,
+      73,
+      101
+    ],
+    "S3_validation_selected_seed": 42,
+    "shared_rule_config": "configs/rules.yaml",
+    "shared_inference": {
+      "output_points": 201,
+      "batch_size": 128,
+      "class_thresholds": [
+        35,
+        65
+      ]
+    }
+  },
+  "test_partition_opened": false
+}

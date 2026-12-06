@@ -1,0 +1,44 @@
+{
+  "checkpoint": 9,
+  "stage": "preparation_only",
+  "train_fit_rows": 3877,
+  "validation_rows": 969,
+  "feature_columns": [
+    "Age",
+    "Body Temperature(F) ",
+    "Heart rate(bpm)",
+    "Systolic Blood Pressure(mm Hg)",
+    "Diastolic Blood Pressure(mm Hg)",
+    "BMI(kg/m 2)",
+    "Blood Glucose(HbA1c)",
+    "Blood Glucose(Fasting hour-mg/dl)"
+  ],
+  "target_column": "Status",
+  "label_order": [
+    "low risk",
+    "mid risk",
+    "high risk"
+  ],
+  "baseline_candidate_count": 36,
+  "baseline_selected_count": 6,
+  "mamdani_configurations_evaluated_on_validation": [
+    "S1_empirical",
+    "S2_FCM_Checkpoint6",
+    "S3_PSO_seed_11",
+    "S3_PSO_seed_21",
+    "S3_PSO_seed_42",
+    "S3_PSO_seed_73",
+    "S3_PSO_seed_101"
+  ],
+  "s3_seeds": [
+    11,
+    21,
+    42,
+    73,
+    101
+  ],
+  "seed_42_parameters_match_selected_artifact": true,
+  "rule_count": 9,
+  "test_data_read_or_evaluated": false,
+  "fcm_or_pso_rerun": false
+}

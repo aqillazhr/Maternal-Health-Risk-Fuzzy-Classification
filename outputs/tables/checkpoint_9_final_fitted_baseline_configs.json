@@ -1,0 +1,86 @@
+[
+  {
+    "model": "LogisticRegression_4_features",
+    "source": "checkpoint_9_selected_configurations.json",
+    "hyperparameters": {
+      "C": 0.1,
+      "l1_ratio": 0.0,
+      "solver": "lbfgs",
+      "max_iter": 5000,
+      "class_weight": null
+    },
+    "fit_rows": 3877,
+    "fit_partition": "train_fit",
+    "scaler_fit_partition": "train_fit"
+  },
+  {
+    "model": "DecisionTree_4_features",
+    "source": "checkpoint_9_selected_configurations.json",
+    "hyperparameters": {
+      "max_depth": null,
+      "min_samples_leaf": 5,
+      "criterion": "gini",
+      "random_state": 42
+    },
+    "fit_rows": 3877,
+    "fit_partition": "train_fit",
+    "scaler_fit_partition": "not_applicable"
+  },
+  {
+    "model": "RandomForest_4_features",
+    "source": "checkpoint_9_selected_configurations.json",
+    "hyperparameters": {
+      "n_estimators": 300,
+      "max_features": "sqrt",
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "fit_rows": 3877,
+    "fit_partition": "train_fit",
+    "scaler_fit_partition": "not_applicable"
+  },
+  {
+    "model": "LogisticRegression_8_features",
+    "source": "checkpoint_9_selected_configurations.json",
+    "hyperparameters": {
+      "C": 0.1,
+      "l1_ratio": 0.0,
+      "solver": "lbfgs",
+      "max_iter": 5000,
+      "class_weight": null
+    },
+    "fit_rows": 3877,
+    "fit_partition": "train_fit",
+    "scaler_fit_partition": "train_fit"
+  },
+  {
+    "model": "DecisionTree_8_features",
+    "source": "checkpoint_9_selected_configurations.json",
+    "hyperparameters": {
+      "max_depth": null,
+      "min_samples_leaf": 5,
+      "criterion": "gini",
+      "random_state": 42
+    },
+    "fit_rows": 3877,
+    "fit_partition": "train_fit",
+    "scaler_fit_partition": "not_applicable"
+  },
+  {
+    "model": "RandomForest_8_features",
+    "source": "checkpoint_9_selected_configurations.json",
+    "hyperparameters": {
+      "n_estimators": 300,
+      "max_features": "sqrt",
+      "max_depth": 10,
+      "min_samples_leaf": 1,
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "fit_rows": 3877,
+    "fit_partition": "train_fit",
+    "scaler_fit_partition": "not_applicable"
+  }
+]

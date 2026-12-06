@@ -1,0 +1,60 @@
+{
+  "stage": "final_test_evaluation_complete",
+  "test_rows": 1212,
+  "test_read_calls": 1,
+  "models_evaluated": [
+    "Mamdani_S1_empirical",
+    "Mamdani_S2_FCM_Checkpoint6",
+    "Mamdani_S3_seed_11",
+    "Mamdani_S3_seed_21",
+    "Mamdani_S3_seed_42",
+    "Mamdani_S3_seed_73",
+    "Mamdani_S3_seed_101",
+    "LogisticRegression_4_features",
+    "DecisionTree_4_features",
+    "RandomForest_4_features",
+    "LogisticRegression_8_features",
+    "DecisionTree_8_features",
+    "RandomForest_8_features"
+  ],
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 42,
+  "bootstrap_indices_shared_across_models": true,
+  "test_used_for_model_selection": false,
+  "fcm_or_pso_rerun": false,
+  "audit": {
+    "ready": true,
+    "test_file_exists_but_contents_not_read_during_audit": true,
+    "baseline_configurations": 6,
+    "mamdani_configurations": 7,
+    "s3_seeds": [
+      11,
+      21,
+      42,
+      73,
+      101
+    ],
+    "seed_42_matches_selected_artifact": true,
+    "rules": [
+      "G-L1",
+      "G-L2",
+      "G-L3",
+      "G-M1",
+      "G-M2",
+      "G-M3",
+      "G-H1",
+      "G-H2",
+      "G-H3"
+    ],
+    "s1_parameters_match_recomputation": true,
+    "baseline_estimators_persisted": false,
+    "baseline_refit_source": "train_fit"
+  },
+  "figures": [
+    "outputs/figures/checkpoint_9_confusion_matrices.png",
+    "outputs/figures/checkpoint_9_accuracy_macro_f1.png",
+    "outputs/figures/checkpoint_9_ordinal_mae.png",
+    "outputs/figures/checkpoint_9_bootstrap_confidence_intervals.png",
+    "outputs/figures/checkpoint_9_s3_seed_comparison.png"
+  ]
+}
