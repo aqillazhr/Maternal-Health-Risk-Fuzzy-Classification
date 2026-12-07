@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parent
 PARAMETERS_PATH = ROOT / "outputs" / "tables" / "checkpoint_8_pso_parameters_by_seed.csv"
 SELECTED_PARAMETERS_PATH = ROOT / "outputs" / "tables" / "checkpoint_8_pso_selected_parameters.csv"
 RULES_PATH = ROOT / "configs" / "rules.yaml"
+FCM_CENTERS_PATH = ROOT / "outputs" / "tables" / "checkpoint_6_gaussian_parameters_representative.csv"
 
 FEATURE_LABELS = {
     FEATURES[0]: ("Diastolic Blood Pressure", "mmHg", 1.0),
@@ -105,6 +106,44 @@ def load_s3_seed42_model() -> tuple[MamdaniInference, GaussianConfig, np.ndarray
         batch_size=128,
     )
     return engine, gaussian, training_min, training_max
+
+
+
+@lru_cache(maxsize=1)
+def load_featurewise_fcm_centers() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Load Checkpoint 6 feature-wise FCM centers and saved training-domain bounds."""
+    if not FCM_CENTERS_PATH.is_file():
+        raise FileNotFoundError(f"Missing Checkpoint 6 feature-wise FCM artifact: {FCM_CENTERS_PATH}")
+    table = pd.read_csv(FCM_CENTERS_PATH)
+    centers = np.empty((len(FEATURES), len(TERMS)), dtype=float)
+    for i, feature in enumerate(FEATURES):
+        rows = table.loc[table["feature"].eq(feature)].sort_values("cluster_rank")
+        if len(rows) != 3 or rows["cluster_rank"].astype(int).tolist() != [1, 2, 3]:
+            raise ValueError(f"Expected three ordered FCM centers for {feature}.")
+        centers[i] = pd.to_numeric(rows["center_median"], errors="raise").to_numpy(float)
+        if not np.isfinite(centers[i]).all() or not np.all(np.diff(centers[i]) > 0):
+            raise ValueError(f"FCM centers must be finite and ascending for {feature}.")
+    _, _, train_min, train_max = load_s3_seed42_model()
+    return centers, train_min.copy(), train_max.copy()
+
+
+def featurewise_fcm_memberships(values: np.ndarray, centers: np.ndarray, m: float = 2.0) -> np.ndarray:
+    """Compute independent scalar FCM memberships for each feature (m=2)."""
+    values = np.asarray(values, dtype=float).reshape(len(FEATURES))
+    if centers.shape != (len(FEATURES), len(TERMS)) or m <= 1:
+        raise ValueError("Invalid feature-wise FCM centers or fuzzifier.")
+    result = np.zeros_like(centers, dtype=float)
+    for i, value in enumerate(values):
+        distances = np.abs(value - centers[i])
+        exact = np.flatnonzero(distances == 0)
+        if exact.size:
+            result[i, exact[0]] = 1.0
+        else:
+            inverse_power = distances ** (-2.0 / (m - 1.0))
+            result[i] = inverse_power / inverse_power.sum()
+    if not np.isfinite(result).all() or not np.allclose(result.sum(axis=1), 1.0, atol=1e-12):
+        raise FloatingPointError("FCM membership rows failed finite/normalization checks.")
+    return result
 
 
 def input_memberships(values: np.ndarray, gaussian: GaussianConfig) -> np.ndarray:
@@ -454,9 +493,26 @@ def main() -> None:
             st.metric("Centroid score", f"{score:.2f} / 100")
             st.caption("Threshold final: skor <35 Low Risk · 35–<65 Mid Risk · ≥65 High Risk.")
 
-    input_tab, output_tab, details_tab = st.tabs(
-        ["Input Membership", "Output Membership", "Inference Details"]
+    fcm_tab, input_tab, output_tab, details_tab = st.tabs(
+        ["Hasil Clustering FCM", "Input Membership", "Output Membership", "Inference Details"]
     )
+    with fcm_tab:
+        st.subheader("Feature-wise Fuzzy C-Means")
+        st.caption("FCM independen per fitur; c=3, m=2, train_fit (3.877 observasi). Center berasal dari median representatif Checkpoint 6.")
+        fcm_centers, fcm_min, fcm_max = load_featurewise_fcm_centers()
+        fcm_memberships = featurewise_fcm_memberships(values, fcm_centers, m=2.0)
+        training_rows = []
+        input_rows = []
+        for i, feature in enumerate(FEATURES):
+            label, unit, _ = FEATURE_LABELS[feature]
+            dominant = TERMS[int(np.argmax(fcm_memberships[i]))]
+            training_rows.append({"Fitur": f"{label} ({unit})", "Rentang train_fit": f"{fcm_min[i]:g}–{fcm_max[i]:g}", "Center Low": fcm_centers[i, 0], "Center Medium": fcm_centers[i, 1], "Center High": fcm_centers[i, 2]})
+            input_rows.append({"Fitur": f"{label} ({unit})", "Input": values[i], "Cluster Low": fcm_memberships[i, 0], "Cluster Medium": fcm_memberships[i, 1], "Cluster High": fcm_memberships[i, 2], "Dominant Cluster": dominant})
+        st.markdown("**Ringkasan hasil training**")
+        st.dataframe(pd.DataFrame(training_rows).style.format({"Center Low":"{:.3f}","Center Medium":"{:.3f}","Center High":"{:.3f}"}), hide_index=True, width="stretch")
+        st.markdown("**Cluster dominan untuk input saat ini**")
+        st.dataframe(pd.DataFrame(input_rows).style.format({"Input":"{:.3f}","Cluster Low":"{:.4f}","Cluster Medium":"{:.4f}","Cluster High":"{:.4f}"}), hide_index=True, width="stretch")
+        st.caption("Low, Medium, High adalah urutan center nilai fitur, bukan kelas risiko. Membership FCM bukan probabilitas; prediksi risiko tetap berasal dari inferensi Mamdani S3 PSO seed 42.")
     with input_tab:
         st.subheader("Input Membership Functions")
         st.caption(
